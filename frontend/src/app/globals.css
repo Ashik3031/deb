@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-dz-bg: #020b1c;
+  --color-dz-bg-secondary: #07162d;
+  --color-dz-surface: #0b1e38;
+  --color-dz-cyan: #00d9ff;
+  --color-dz-blue: #168bff;
+  --color-dz-cyan-light: #78eeff;
+  --color-dz-text: #f7faff;
+  --color-dz-text-secondary: #a7b8cc;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --dz-bg: #020b1c;
+  --dz-bg-secondary: #07162d;
+  --dz-surface: #0b1e38;
+  --dz-cyan: #00d9ff;
+  --dz-blue: #168bff;
+  --dz-cyan-light: #78eeff;
+  --dz-text: #f7faff;
+  --dz-text-secondary: #a7b8cc;
+  --dz-border: rgba(100, 190, 255, 0.18);
+  --dz-border-strong: rgba(0, 217, 255, 0.42);
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--dz-bg);
+  color: var(--dz-text);
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: radial-gradient(
+      1200px 600px at 50% -10%,
+      rgba(22, 139, 255, 0.14),
+      transparent 65%
+    ),
+    var(--dz-bg);
+  color: var(--dz-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* High-contrast accessible focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--dz-cyan);
+  outline-offset: 2px;
+}
+
+/* Surface & glassmorphism utilities */
+.dz-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 30, 56, 0.78) 0%,
+    rgba(7, 22, 45, 0.64) 100%
+  );
+  border: 1px solid var(--dz-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px rgba(2, 11, 28, 0.55),
+    inset 0 1px 0 rgba(120, 238, 255, 0.1);
+}
+
+.dz-glass-elevated {
+  background: linear-gradient(
+    155deg,
+    rgba(14, 38, 70, 0.88) 0%,
+    rgba(7, 22, 45, 0.78) 100%
+  );
+  border: 1px solid rgba(100, 190, 255, 0.28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 24px 64px rgba(0, 8, 22, 0.7),
+    0 0 32px rgba(0, 217, 255, 0.08),
+    inset 0 1px 0 rgba(120, 238, 255, 0.16);
+}
+
+.dz-cyan-text {
+  background: linear-gradient(100deg, #78eeff 0%, #00d9ff 48%, #168bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dz-grid-bg {
+  background-image: linear-gradient(
+      rgba(100, 190, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(100, 190, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Form controls */
+.dz-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background: rgba(7, 22, 45, 0.82);
+  border: 1px solid var(--dz-border);
+  color: var(--dz-text);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.dz-input:hover {
+  border-color: rgba(100, 190, 255, 0.34);
+}
+
+.dz-input:focus {
+  border-color: var(--dz-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.16);
+  outline: none;
+}
+
+.dz-input:user-invalid,
+.dz-input[aria-invalid="true"] {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.18);
+}
+
+/* Opt-in ambient animations (respects prefers-reduced-motion cleanly) */
+@keyframes dz-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dz-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes dz-energy-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes dz-dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.dz-animate-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dz-float 6.5s ease-in-out infinite;
+  }
+}
+
+.dz-animate-pulse-glow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dz-pulse-glow 5s ease-in-out infinite;
+  }
+}
+
+.dz-animate-dash {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dz-dash-flow 3.6s linear infinite;
+  }
+}
+
+.dz-motion-paused,
+.dz-motion-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog.dz-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dz-text);
+  max-width: min(94vw, 44rem);
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.dz-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.dz-modal::backdrop {
+  background: rgba(2, 11, 28, 0.78);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <dialog> swipe-to-dismiss mobile navigation drawer */
+.dz-drawer {
+  --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.dz-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+.dz-drawer::backdrop {
+  background: #020b1c;
+  opacity: calc(var(--drawer-backdrop) * 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dz-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.dz-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dz-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.dz-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.dz-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  background: linear-gradient(180deg, #07162d 0%, #020b1c 100%);
+  border-right: 1px solid var(--dz-border);
+  color: var(--dz-text);
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .dz-drawer {
+    timeline-scope: --dz-drawer-fade;
+    animation: dz-fade-drawer-backdrop linear both;
+    animation-timeline: --dz-drawer-fade;
+  }
+
+  .dz-drawer-scroller {
+    scroll-timeline: --dz-drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes dz-fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Mobile safe-area spacing for app shell */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
