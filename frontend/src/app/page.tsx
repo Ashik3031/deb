@@ -1,7 +1,12 @@
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CinematicHero } from "@/components/home/CinematicHero";
-import { HomeSections } from "@/components/home/HomeSections";
+import { ChallengeSection } from "@/components/home/ChallengeSection";
+import { SolutionSection } from "@/components/home/SolutionSection";
+import { StrategySection } from "@/components/home/StrategySection";
+import { TrustSection } from "@/components/home/TrustSection";
+import { FutureSection } from "@/components/home/FutureSection";
+import { FinalTrustStripSection } from "@/components/home/FinalTrustStripSection";
 
 export default function HomePage() {
   return (
@@ -9,7 +14,12 @@ export default function HomePage() {
       <SiteHeader />
       <main className="flex-1">
         <CinematicHero />
-        <HomeSections />
+        <ChallengeSection />
+        <SolutionSection />
+        <StrategySection />
+        <TrustSection />
+        <FutureSection />
+        <FinalTrustStripSection />
       </main>
       <SiteFooter />
     </div>

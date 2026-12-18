@@ -3,17 +3,27 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowRight, ShieldCheck, LayoutDashboard } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
-  { href: "/solutions", label: "Solutions" },
-  { href: "/how-it-works", label: "How It Works" },
+const DESKTOP_NAV_LINKS = [
+  { href: "/", label: "Home", exact: true },
+  { href: "/solutions", label: "Our Solutions" },
+  { href: "/about", label: "About Us" },
   { href: "/resources", label: "Resources" },
-  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const MOBILE_NAV_LINKS = [
+  { href: "/", label: "Home", exact: true },
+  { href: "/solutions", label: "Our Solutions" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/about", label: "About Us" },
+  { href: "/resources", label: "Resources" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
@@ -21,6 +31,7 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const prefersReducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
@@ -29,7 +40,7 @@ export function SiteHeader() {
   const sheetRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -89,7 +100,10 @@ export function SiteHeader() {
 
     drawer.showModal();
     if (!CSS.supports("scroll-initial-target", "nearest")) {
-      scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" as ScrollBehavior });
+      scroller.scrollTo({
+        left: scroller.offsetWidth,
+        behavior: "instant" as ScrollBehavior,
+      });
       await new Promise((r) =>
         requestAnimationFrame(() => requestAnimationFrame(r))
       );
@@ -103,7 +117,6 @@ export function SiteHeader() {
     scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
   }, []);
 
-  // Close drawer on route change
   React.useEffect(() => {
     if (drawerRef.current?.open) {
       drawerRef.current.close();
@@ -111,73 +124,96 @@ export function SiteHeader() {
     }
   }, [pathname]);
 
+  const isLinkActive = (href: string, exact?: boolean) =>
+    exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-          scrolled
-            ? "border-b border-[#64BEFF]/18 bg-[#020B1C]/86 backdrop-blur-xl py-2.5 shadow-[0_10px_40px_rgba(2,11,28,0.65)]"
-            : "bg-gradient-to-b from-[#020B1C]/80 to-transparent py-4"
-        )}
+      <motion.header
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-5 pointer-events-none"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="DebZero Home" className="shrink-0">
+        <div
+          className={cn(
+            "pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border px-4 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-xl",
+            scrolled
+              ? "border-[#78EEFF]/25 bg-[#020B1C]/84 shadow-[0_14px_45px_rgba(2,11,28,0.75),0_0_24px_rgba(0,217,255,0.1)]"
+              : "border-[#78EEFF]/20 bg-[#04122B]/52 shadow-[0_12px_38px_rgba(2,11,28,0.45),inset_0_1px_0_rgba(120,238,255,0.14)]"
+          )}
+        >
+          {/* Left: Brand Logo */}
+          <Link href="/" aria-label="DebZero Home" className="shrink-0 pl-0.5">
             <BrandLogo />
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((item) => {
-              const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+          {/* Center: Minimal Desktop Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-1"
+          >
+            {DESKTOP_NAV_LINKS.map((item) => {
+              const active = isLinkActive(item.href, item.exact);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                    "relative rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-200",
                     active
-                      ? "bg-[#00D9FF]/12 text-[#78EEFF]"
-                      : "text-[#A7B8CC] hover:text-[#F7FAFF] hover:bg-[#0B1E38]/55"
+                      ? "text-[#F7FAFF]"
+                      : "text-[#B6C7DC] hover:text-[#F7FAFF] hover:bg-white/[0.05]"
                   )}
                 >
                   {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#78EEFF] via-[#00D9FF] to-[#168BFF] shadow-[0_0_10px_#00D9FF]"
+                    />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Right: Auth & Assessment CTA */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {user ? (
-              <Link href="/portal">
-                <Button size="sm" variant="primary">
-                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                  Customer Portal
-                </Button>
+              <Link
+                href="/portal"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-gradient-to-r from-[#00D9FF] via-[#168BFF] to-[#00D9FF] bg-[length:200%_100%] px-5 text-xs font-display font-semibold text-[#020B1C] shadow-[0_0_22px_rgba(0,217,255,0.34)] transition-all duration-300 hover:bg-[position:100%_0] hover:shadow-[0_0_30px_rgba(0,217,255,0.52)]"
+              >
+                <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+                Customer Portal
               </Link>
             ) : (
               <>
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-[#A7B8CC] hover:text-[#F7FAFF] transition-colors"
+                  className="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-[#C5D5E8] hover:text-[#F7FAFF] transition-colors"
                 >
                   Sign In
                 </Link>
-                <Link href="/register">
-                  <Button size="sm" variant="primary">
-                    Start Your Journey
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
+                <Link
+                  href="/register"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00D9FF] via-[#168BFF] to-[#00D9FF] bg-[length:200%_100%] px-5 text-[13px] font-display font-semibold text-[#020B1C] shadow-[0_0_24px_rgba(0,217,255,0.38)] transition-all duration-300 hover:bg-[position:100%_0] hover:shadow-[0_0_32px_rgba(0,217,255,0.58)]"
+                >
+                  Free Assessment
                 </Link>
               </>
             )}
           </div>
 
+          {/* Compact Mobile Controls */}
           <div className="flex items-center gap-2 lg:hidden">
-            <Link href={user ? "/portal" : "/register"}>
-              <Button size="sm" variant="primary" className="px-3.5 text-xs">
-                {user ? "Portal" : "Get Started"}
-              </Button>
+            <Link
+              href={user ? "/portal" : "/register"}
+              className="inline-flex min-h-[38px] items-center rounded-full bg-gradient-to-r from-[#00D9FF] to-[#168BFF] px-3.5 text-xs font-display font-bold text-[#020B1C] shadow-[0_0_16px_rgba(0,217,255,0.3)]"
+            >
+              {user ? "Portal" : "Assessment"}
             </Link>
             <button
               type="button"
@@ -185,14 +221,15 @@ export function SiteHeader() {
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#64BEFF]/25 bg-[#0B1E38]/80 text-[#F7FAFF] hover:border-[#00D9FF]/60 transition-colors cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#64BEFF]/25 bg-[#07162D]/80 text-[#F7FAFF] hover:border-[#00D9FF]/60 transition-colors cursor-pointer"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
+      {/* Responsive Swipe-to-Dismiss Native <dialog> Navigation Drawer */}
       <dialog
         ref={drawerRef}
         id="mobile-nav-drawer"
@@ -222,34 +259,28 @@ export function SiteHeader() {
             </div>
 
             <div className="flex flex-col gap-1 px-4 py-5">
-              <Link
-                href="/"
-                onClick={closeDrawer}
-                className={cn(
-                  "flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium transition-colors",
-                  pathname === "/"
-                    ? "bg-[#00D9FF]/15 text-[#78EEFF]"
-                    : "text-[#F7FAFF] hover:bg-[#0B1E38]/80"
-                )}
-              >
-                Home
-              </Link>
-              {NAV_LINKS.map((item) => {
-                const active =
-                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+              {MOBILE_NAV_LINKS.map((item) => {
+                const active = isLinkActive(item.href, item.exact);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={closeDrawer}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium transition-colors",
+                      "flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-medium transition-colors",
                       active
-                        ? "bg-[#00D9FF]/15 text-[#78EEFF]"
+                        ? "bg-[#00D9FF]/14 text-[#78EEFF]"
                         : "text-[#F7FAFF] hover:bg-[#0B1E38]/80"
                     )}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]"
+                      />
+                    )}
                   </Link>
                 );
               })}
@@ -258,7 +289,7 @@ export function SiteHeader() {
             <div className="border-t border-[#64BEFF]/15 p-5 pb-safe space-y-3">
               {user ? (
                 <Link href="/portal" onClick={closeDrawer} className="block">
-                  <Button className="w-full" variant="primary">
+                  <Button className="w-full rounded-full" variant="primary">
                     <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                     Open Customer Portal
                   </Button>
@@ -266,14 +297,14 @@ export function SiteHeader() {
               ) : (
                 <>
                   <Link href="/register" onClick={closeDrawer} className="block">
-                    <Button className="w-full" variant="primary">
-                      Start Your Journey
+                    <Button className="w-full rounded-full" variant="primary">
+                      Free Assessment
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </Link>
                   <Link href="/login" onClick={closeDrawer} className="block">
-                    <Button className="w-full" variant="secondary">
-                      Customer Sign In
+                    <Button className="w-full rounded-full" variant="secondary">
+                      Sign In
                     </Button>
                   </Link>
                 </>
