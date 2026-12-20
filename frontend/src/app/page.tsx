@@ -18,8 +18,9 @@ export default function HomePage() {
         <SolutionSection />
         <StrategySection />
         <TrustSection />
-        <FutureSection />
         <FinalTrustStripSection />
+        <FutureSection />
+
       </main>
       <SiteFooter />
     </div>

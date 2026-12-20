@@ -3,12 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, CircleAlert } from "lucide-react";
-import {
-  CONTAINER,
-  FloatCard,
-  PANEL_BG,
-  SectionHead,
-} from "./sectionPrimitives";
+import { CONTAINER, FloatCard, PANEL_BG } from "./sectionPrimitives";
 
 const SOLUTION_VIEWS = {
   fragmented: {
@@ -53,44 +48,66 @@ export function SolutionSection() {
     gaugeCircumference - (activeView.clarityScore / 100) * gaugeCircumference;
 
   return (
-    <section className="bg-[#07162D] py-24 lg:py-36">
+    <section className="bg-[#07162D] py-20 lg:py-28">
       <div className={CONTAINER}>
-        <SectionHead
-          eyebrow="Our solution"
-          title="Understand your complete financial position."
-          body="DebZero combines confidential human advisory with a clean digital overview, giving you structured insight into every obligation and milestone."
-          action={
-            <div
-              role="group"
-              aria-label="Illustrative financial overview mode"
-              className="inline-flex rounded-full bg-white/[0.07] p-1.5"
-            >
-              {(
-                [
-                  ["fragmented", "Before DebZero"],
-                  ["structured", "With DebZero"],
-                ] as const
-              ).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setSolutionMode(mode)}
-                  aria-pressed={solutionMode === mode}
-                  className={`cursor-pointer rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78EEFF] ${
-                    solutionMode === mode
-                      ? "bg-[#00D9FF] text-[#020B1C]"
-                      : "text-[#A7B8CC] hover:text-[#F7FAFF]"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          }
-        />
+        {/* Minimal centered header */}
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <p className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.18em] text-[#78EEFF]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#00D9FF] shadow-[0_0_10px_#00D9FF]"
+              />
+              Our solution
+            </p>
 
-        {/* Wide card + narrow gauge card */}
-        <div className="mt-16 grid gap-5 lg:grid-cols-12">
+            <h2 className="mt-3 font-display text-[clamp(1.75rem,2.4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] xl:whitespace-nowrap text-[#F7FAFF]">
+              Understand your complete financial position.
+            </h2>
+
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#A7B8CC]">
+              DebZero combines confidential human advisory with a clean digital
+              overview, giving you structured insight into every obligation and
+              milestone.
+            </p>
+
+          </div>
+
+          {/* Segmented toggle with sliding thumb */}
+          <div
+            role="group"
+            aria-label="Illustrative financial overview mode"
+            className="relative inline-grid w-fit shrink-0 grid-cols-2 rounded-full border border-[#64BEFF]/15 bg-[#64BEFF]/[0.04] p-1 shadow-[inset_0_1px_0_rgba(247,250,255,0.06)] backdrop-blur-sm"
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#00D9FF] shadow-[0_0_24px_rgba(0,217,255,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none ${isStructured ? "translate-x-full" : "translate-x-0"
+                }`}
+            />
+            {(
+              [
+                ["fragmented", "Before DebZero"],
+                ["structured", "With DebZero"],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setSolutionMode(mode)}
+                aria-pressed={solutionMode === mode}
+                className={`relative z-10 cursor-pointer rounded-full px-6 py-2.5 text-[14px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78EEFF] ${solutionMode === mode
+                    ? "text-[#020B1C]"
+                    : "text-[#A7B8CC] hover:text-[#F7FAFF]"
+                  }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Wide card + narrow gauge card (unchanged) */}
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
           <div
             className="relative flex min-h-[30rem] items-center justify-center rounded-[28px] p-6 sm:p-12 lg:col-span-8"
             style={PANEL_BG}
@@ -103,9 +120,8 @@ export function SolutionSection() {
                 {activeView.metrics.map((m, i) => (
                   <li
                     key={m.label}
-                    className={`flex items-center justify-between gap-4 px-5 py-4 ${
-                      i > 0 ? "border-t border-[#07162D]/10" : ""
-                    }`}
+                    className={`flex items-center justify-between gap-4 px-5 py-4 ${i > 0 ? "border-t border-[#07162D]/10" : ""
+                      }`}
                   >
                     <span>
                       <span className="block text-[15px] font-medium tracking-[-0.01em]">

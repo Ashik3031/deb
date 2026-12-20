@@ -1,125 +1,134 @@
 import Link from "next/link";
-import { Shield, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SERVICES } from "@/lib/content";
 
+const PLATFORM_LINKS = [
+  { href: "/about", label: "About DebZero" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/resources", label: "Financial Education" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/login", label: "Customer Portal" },
+];
+
+const LEGAL_LINKS = [
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms & Conditions" },
+  { href: "/contact", label: "Contact Support" },
+];
+
+const LINK =
+  "text-[#A7B8CC] transition-colors duration-200 hover:text-[#78EEFF]";
+const HEADING =
+  "text-[13px] font-medium uppercase tracking-[0.18em] text-[#F7FAFF]";
+
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-[#64BEFF]/18 bg-[#020B1C] text-[#A7B8CC]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-4">
-            <Link href="/" aria-label="DebZero Home">
+    <footer className="relative overflow-hidden border-t border-[#64BEFF]/15 bg-[#020B1C] text-[#A7B8CC]">
+      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+        {/* Top: brand + link columns */}
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
+            <Link href="/" aria-label="DebZero Home" className="inline-block">
               <BrandLogo />
             </Link>
-            <p className="text-sm leading-relaxed text-[#A7B8CC] max-w-sm">
-              Journey Towards Zero Debt. Confidential debt advisory and financial
-              wellness guidance tailored for individuals across the United Arab Emirates.
+            <p className="max-w-xs text-sm leading-relaxed">
+              Journey Towards Zero Debt. Confidential debt advisory and
+              financial wellness guidance for individuals across the UAE.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#64BEFF]/20 bg-[#07162D] px-3.5 py-1.5 text-xs text-[#78EEFF]">
-              <Shield className="h-3.5 w-3.5 text-[#00D9FF]" aria-hidden="true" />
-              Confidential Advisory Standards
-            </div>
           </div>
 
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F7FAFF]">
-              Advisory Services
-            </h2>
-            <ul className="space-y-2.5 text-sm">
+          <nav aria-label="Advisory services" className="lg:col-span-3">
+            <h2 className={HEADING}>Services</h2>
+            <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link
-                    href={`/solutions/${s.slug}`}
-                    className="hover:text-[#78EEFF] transition-colors"
-                  >
+                  <Link href={`/solutions/${s.slug}`} className={LINK}>
                     {s.title}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-2 space-y-3">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F7FAFF]">
-              Platform
-            </h2>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/about" className="hover:text-[#78EEFF] transition-colors">
-                  About DebZero
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works" className="hover:text-[#78EEFF] transition-colors">
-                  How It Works
-                </Link>
-              </li>
-              <li>
-                <Link href="/resources" className="hover:text-[#78EEFF] transition-colors">
-                  Financial Education
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-[#78EEFF] transition-colors">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/login" className="hover:text-[#78EEFF] transition-colors">
-                  Customer Portal
-                </Link>
-              </li>
+          <nav aria-label="Platform" className="lg:col-span-2">
+            <h2 className={HEADING}>Platform</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {PLATFORM_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={LINK}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F7FAFF]">
-              UAE Advisory Desk
-            </h2>
-            <ul className="space-y-2.5 text-sm">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00D9FF]" aria-hidden="true" />
-                <span>Dubai, United Arab Emirates</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#00D9FF]" aria-hidden="true" />
-                <Link href="/contact" className="hover:text-[#78EEFF] transition-colors">
+          <div className="lg:col-span-3">
+            <h2 className={HEADING}>UAE Advisory Desk</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              <li>Dubai, United Arab Emirates</li>
+              <li>
+                <Link href="/contact" className={LINK}>
                   advisory@debzero.ae
                 </Link>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#00D9FF]" aria-hidden="true" />
-                <span>Sun – Fri, 9:00 AM – 6:00 PM GST</span>
-              </li>
+              <li>Sun – Fri, 9:00 AM – 6:00 PM GST</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 rounded-2xl border border-[#64BEFF]/15 bg-[#07162D]/70 p-4 sm:p-5 text-xs leading-relaxed text-[#A7B8CC]">
-          <strong className="text-[#F7FAFF]">Important Regulatory & Advisory Disclosure:</strong>{" "}
-          DebZero provides independent debt advisory, restructuring preparation, and
-          financial wellness guidance. DebZero is not a licensed bank, lender, or legal
-          firm and does not issue credit or guarantee debt reductions, settlement
-          discounts, or lender approvals. Any illustrative financial figures presented on
-          this platform are for educational demonstration only. Outcomes depend on
-          individual circumstances and financial institution policies in the UAE.
-        </div>
+        {/* Disclosure: plain text, no card */}
+        <p className="mt-14 max-w-4xl border-t border-[#64BEFF]/15 pt-6 text-xs leading-relaxed text-[#A7B8CC]/80">
+          <span className="text-[#F7FAFF]">
+            Important Regulatory &amp; Advisory Disclosure:
+          </span>{" "}
+          DebZero provides independent debt advisory, restructuring preparation,
+          and financial wellness guidance. DebZero is not a licensed bank,
+          lender, or legal firm and does not issue credit or guarantee debt
+          reductions, settlement discounts, or lender approvals. Any
+          illustrative financial figures presented on this platform are for
+          educational demonstration only. Outcomes depend on individual
+          circumstances and financial institution policies in the UAE.
+        </p>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-[#64BEFF]/12 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        {/* Bottom bar */}
+        <div className="mt-6 flex flex-col gap-4 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} DebZero UAE. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/privacy" className="hover:text-[#78EEFF] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-[#78EEFF] transition-colors">
-              Terms & Conditions
-            </Link>
-            <Link href="/contact" className="hover:text-[#78EEFF] transition-colors">
-              Contact Support
-            </Link>
-          </div>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={LINK}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      {/* Oversized wordmark, cropped by the bottom edge and fading out */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative mt-10 select-none overflow-hidden lg:mt-14"
+      >
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
+          style={{
+            backgroundImage:
+              "radial-gradient(60% 70% at 50% 100%, rgba(0,217,255,0.14), transparent 70%)",
+          }}
+        />
+        <p
+          className="relative -mb-[0.12em] whitespace-nowrap text-center font-display text-[clamp(4.5rem,23vw,22rem)] font-medium leading-[0.85] tracking-[-0.06em] text-transparent"
+          style={{
+            backgroundImage:
+              "linear-gradient(to bottom, rgba(247,250,255,0.28) 0%, rgba(120,238,255,0.08) 60%, transparent 100%)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+          }}
+        >
+          DebZero
+        </p>
       </div>
     </footer>
   );
