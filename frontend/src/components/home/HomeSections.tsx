@@ -4,6 +4,7 @@ import { StrategySection } from "./StrategySection";
 import { TrustSection } from "./TrustSection";
 import { FutureSection } from "./FutureSection";
 import { FinalTrustStripSection } from "./FinalTrustStripSection";
+import { TestimonialsScroll } from "./TestimonialSection";
 
 export {
   ChallengeSection,
@@ -21,6 +22,7 @@ export function HomeSections() {
       <SolutionSection />
       <StrategySection />
       <TrustSection />
+      <TestimonialsScroll />
       <FutureSection />
       <FinalTrustStripSection />
     </>

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { LogIn } from "lucide-react";
+import { LogIn, Sparkles } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -47,6 +47,33 @@ function LoginFormInner() {
         err instanceof ApiError
           ? err.message
           : "Unable to sign in right now. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDemoSignIn = async () => {
+    const demoEmail = "demo@debzero.ae";
+    const demoPass = "Demo@1234";
+    setEmail(demoEmail);
+    setPassword(demoPass);
+    setError(null);
+    setSubmitting(true);
+    try {
+      const res = await api.login({ email: demoEmail, password: demoPass });
+      setUser(res.user);
+      pushToast({
+        tone: "success",
+        title: `Signed in as ${res.user.fullName}`,
+        description: "Demo account loaded with sample advisory cases.",
+      });
+      router.push(nextPath);
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Unable to sign in with demo account. Make sure the backend server is running."
       );
     } finally {
       setSubmitting(false);
@@ -129,6 +156,27 @@ function LoginFormInner() {
           <LogIn className="h-4 w-4" aria-hidden="true" />
           Sign In
         </Button>
+
+        <div className="rounded-xl border border-[#00D9FF]/22 bg-[#07162D]/75 p-4 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#78EEFF]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Demo Test Account
+            </span>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleDemoSignIn}
+              className="rounded-lg border border-[#00D9FF]/45 bg-[#00D9FF]/15 px-3 py-1.5 font-semibold text-[#78EEFF] hover:bg-[#00D9FF]/25 transition-colors cursor-pointer disabled:opacity-50"
+            >
+              One-Click Sign In
+            </button>
+          </div>
+          <p className="mt-2 font-mono text-[11px] text-[#A7B8CC]">
+            Email: <span className="text-[#F7FAFF]">demo@debzero.ae</span> · Password:{" "}
+            <span className="text-[#F7FAFF]">Demo@1234</span>
+          </p>
+        </div>
       </form>
     </AuthShell>
   );

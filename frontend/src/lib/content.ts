@@ -1,3 +1,211 @@
+export const WHATSAPP_NUMBER =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "971504821930";
+
+export interface PricedService {
+  slug: string;
+  title: string;
+  priceAed: string;
+  priceNumeric: number;
+  audience: "Individual" | "SME Business" | "Individual & SME";
+  badge: string;
+  tagline: string;
+  summary: string;
+  idealFor: string[];
+  whatsIncluded: string[];
+  deliverables: string[];
+  turnaround: string;
+  disclaimer: string;
+}
+
+export const SERVICE_PROCESS_STEPS = [
+  {
+    number: "01",
+    title: "Intake",
+    description:
+      "Share your basic financial snapshot confidentially—no account login required to start.",
+  },
+  {
+    number: "02",
+    title: "Assess",
+    description:
+      "Our UAE specialists review your active obligations, cash flow, and immediate priorities.",
+  },
+  {
+    number: "03",
+    title: "Validate",
+    description:
+      "We verify statements, lender requirements, and realistic pathways before taking action.",
+  },
+  {
+    number: "04",
+    title: "Settle",
+    description:
+      "Execute structured deferment, restructuring, or settlement coordination with clarity.",
+  },
+  {
+    number: "05",
+    title: "Rebuild",
+    description:
+      "Protect your progress with disciplined credit health habits and long-term stability.",
+  },
+];
+
+export const PRICED_SERVICES: PricedService[] = [
+  {
+    slug: "early-deferment",
+    title: "Early deferment",
+    priceAed: "AED 299",
+    priceNumeric: 299,
+    audience: "Individual",
+    badge: "Proactive Relief",
+    tagline: "Request structured short-term payment relief before accounts fall overdue.",
+    summary:
+      "Designed for UAE residents facing temporary cash-flow pressure who want to proactively organize bank deferment requests before late fees, missed-payment marks, or collection calls begin.",
+    idealFor: [
+      "Salaried professionals experiencing a temporary income delay or unexpected expense",
+      "Borrowers still current on payments who want breathing room for 1–3 cycles",
+      "Individuals wanting properly documented deferment requests submitted cleanly",
+    ],
+    whatsIncluded: [
+      "Rapid review of active UAE credit cards and loan due dates",
+      "Affordability and hardship justification framing aligned with lender standards",
+      "Structured written deferment request preparation and checklist",
+      "Guidance on protecting your AECB credit standing during temporary relief",
+    ],
+    deliverables: [
+      "Prioritized Deferment Action Sheet",
+      "Lender-Ready Request Templates & Supporting Checklist",
+      "Post-Deferment Cash-Flow Re-Entry Plan",
+    ],
+    turnaround: "2–4 working days after intake validation.",
+    disclaimer:
+      "One-time service fee of AED 299, exclusive of 5% VAT. Deferment approval and grace periods are determined solely by each respective UAE financial institution.",
+  },
+  {
+    slug: "settlement-and-restructuring",
+    title: "Settlement & restructuring",
+    priceAed: "AED 2,999",
+    priceNumeric: 2999,
+    audience: "Individual",
+    badge: "Most Popular",
+    tagline: "Comprehensive individual debt restructuring and settlement advisory across UAE banks.",
+    summary:
+      "End-to-end advisory for individuals managing multiple credit cards, personal loans, or overdue facilities—mapping sustainable repayment restructuring or structured settlement options.",
+    idealFor: [
+      "Individuals carrying multiple high-interest UAE credit cards and personal loans",
+      "Residents with high monthly debt-to-burden ratios seeking realistic restructuring",
+      "Borrowers navigating overdue balances who need structured settlement preparation",
+    ],
+    whatsIncluded: [
+      "Full mapping of every active UAE banking commitment, rate, and arrears status",
+      "Sustainable household cash-flow modeling and affordability blueprint",
+      "Structured restructuring and settlement proposal dossier preparation",
+      "Step-by-step lender communication guidance and clearance verification checklist",
+    ],
+    deliverables: [
+      "Complete Financial Position & Priority Dossier",
+      "Tailored Restructuring / Settlement Strategy",
+      "Lender Coordination & Clearance Letter Checklist",
+      "Dedicated 5-Stage Case Tracking (Intake → Rebuild)",
+    ],
+    turnaround: "5–10 working days for complete assessment and strategy dossier.",
+    disclaimer:
+      "One-time service fee of AED 2,999, exclusive of 5% VAT. Restructuring terms, tenure extensions, and settlement waivers are decided strictly by individual lenders; DebZero does not guarantee specific discounts.",
+  },
+  {
+    slug: "sme-settlement-and-restructuring",
+    title: "SME settlement & restructuring",
+    priceAed: "AED 5,999",
+    priceNumeric: 5999,
+    audience: "SME Business",
+    badge: "Business Advisory",
+    tagline: "Structured multi-facility debt restructuring and settlement guidance for UAE SMEs.",
+    summary:
+      "Specialized commercial advisory for UAE business owners and SMEs managing business loans, working capital facilities, trade credit, and personal guarantee exposure.",
+    idealFor: [
+      "UAE SME founders managing multiple commercial banking facilities and credit lines",
+      "Growing businesses experiencing temporary working-capital or receivables pressure",
+      "Directors seeking structured restructuring proposals that preserve business continuity",
+    ],
+    whatsIncluded: [
+      "Comprehensive liability mapping across business loans, overdrafts, and trade lines",
+      "Operating cash-flow and debt-service capacity review",
+      "Commercial restructuring or phased settlement proposal preparation",
+      "Stakeholder documentation readiness and formal release verification checklist",
+    ],
+    deliverables: [
+      "SME Debt Position & Cash-Flow Viability Summary",
+      "Commercial Restructuring / Settlement Proposal Pack",
+      "Creditor Priority & Communication Roadmap",
+      "Dedicated Senior Advisory Support",
+    ],
+    turnaround: "7–12 working days following receipt of business financials.",
+    disclaimer:
+      "One-time service fee of AED 5,999, exclusive of 5% VAT. Commercial facility modifications remain subject to individual bank credit committee approvals.",
+  },
+  {
+    slug: "credit-health-guidance",
+    title: "Credit health guidance",
+    priceAed: "AED 499",
+    priceNumeric: 499,
+    audience: "Individual",
+    badge: "Credit Clarity",
+    tagline: "Understand your AECB profile, optimize utilization, and rebuild credit confidence.",
+    summary:
+      "Focused advisory session and action roadmap helping UAE residents interpret credit health factors, reduce revolving utilization drag, and build a clean trajectory after financial stress.",
+    idealFor: [
+      "Residents preparing to rebuild credit health after settling or closing facilities",
+      "Cardholders unsure how credit limits, utilization, and DBR impact their profile",
+      "Individuals who want a clear 90-day personal credit hygiene plan",
+    ],
+    whatsIncluded: [
+      "Detailed walkthrough of UAE credit health & DBR fundamentals",
+      "Revolving utilization and payoff-order optimization review",
+      "Verification checklist for closed accounts and bank clearance letters",
+      "Personalized 90-day credit stability & budgeting roadmap",
+    ],
+    deliverables: [
+      "Personal Credit Health Review Summary",
+      "Payoff & Utilization Optimization Plan",
+      "90-Day Credit Rebuild Checklist",
+    ],
+    turnaround: "3–5 working days.",
+    disclaimer:
+      "One-time service fee of AED 499, exclusive of 5% VAT. DebZero provides independent financial education and guidance; credit bureau scores are calculated solely by Al Etihad Credit Bureau (AECB).",
+  },
+  {
+    slug: "legal-assisted-support",
+    title: "Legal-assisted support",
+    priceAed: "AED 4,999",
+    priceNumeric: 4999,
+    audience: "Individual & SME",
+    badge: "Escalated Cases",
+    tagline: "Structured case preparation and coordination alongside licensed UAE legal partners.",
+    summary:
+      "High-care advisory for complex or escalated debt situations involving formal legal notices, bounced cheque concerns, or civil case coordination—ensuring your financial documentation is organized for licensed UAE legal counsel.",
+    idealFor: [
+      "Individuals or business owners who have received formal legal demand notices",
+      "Cases involving escalated collection proceedings or travel-restriction concerns",
+      "Clients needing coordinated financial settlement dossiers alongside licensed legal guidance",
+    ],
+    whatsIncluded: [
+      "Urgent intake triage and chronological case documentation assembly",
+      "Financial affordability and settlement-readiness dossier preparation",
+      "Structured coordination pathway with licensed UAE legal professionals",
+      "Clear milestone tracking through resolution and formal closure verification",
+    ],
+    deliverables: [
+      "Escalated Case Documentation Dossier",
+      "Financial Resolution & Settlement Readiness Pack",
+      "Coordinated Legal-Advisory Action Roadmap",
+      "Priority Case Support Across All 5 Stages",
+    ],
+    turnaround: "Priority triage within 24–48 working hours.",
+    disclaimer:
+      "One-time service fee of AED 4,999, exclusive of 5% VAT. DebZero is a debt advisory platform and not a law firm; formal legal representation and court filings are conducted exclusively by licensed UAE legal counsel.",
+  },
+];
+
 export interface ServiceDefinition {
   slug: string;
   title: string;

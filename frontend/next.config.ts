@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     unoptimized: false,
   },
   async rewrites() {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:4000";
     return [
       {
         source: "/api/:path*",

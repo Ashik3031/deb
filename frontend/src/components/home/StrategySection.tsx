@@ -260,15 +260,7 @@ export function StrategySection() {
       <div className={CONTAINER}>
         <Reveal>
           <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-            <p className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.18em] text-[#78EEFF]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#00D9FF] shadow-[0_0_10px_#00D9FF]"
-              />
-              Our strategy
-            </p>
-
-            <h2 className="mt-3 font-display text-[clamp(1.75rem,2.4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] text-[#F7FAFF] md:whitespace-nowrap">
+            <h2 className="font-display text-[clamp(1.75rem,2.4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] text-[#F7FAFF] md:whitespace-nowrap">
               A strategy built around your situation.
             </h2>
 

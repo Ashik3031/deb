@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { PwaRegistrar } from "@/components/providers/PwaRegistrar";
+import { FloatingChatWidgets } from "@/components/widgets/FloatingChatWidgets";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -58,6 +59,7 @@ export default function RootLayout({
           <ToastProvider>
             <PwaRegistrar />
             {children}
+            <FloatingChatWidgets />
           </ToastProvider>
         </AuthProvider>
       </body>

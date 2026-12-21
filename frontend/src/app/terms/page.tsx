@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <MarketingShell>
-      <section className="py-16 sm:py-22">
+      <section className="pt-28 pb-16 sm:pt-32 sm:pb-22">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div>
             <Badge tone="cyan">Legal & Regulatory</Badge>

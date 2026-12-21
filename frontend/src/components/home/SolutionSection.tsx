@@ -53,15 +53,7 @@ export function SolutionSection() {
         {/* Minimal centered header */}
         <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.18em] text-[#78EEFF]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#00D9FF] shadow-[0_0_10px_#00D9FF]"
-              />
-              Our solution
-            </p>
-
-            <h2 className="mt-3 font-display text-[clamp(1.75rem,2.4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] xl:whitespace-nowrap text-[#F7FAFF]">
+            <h2 className="font-display text-[clamp(1.75rem,2.4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] xl:whitespace-nowrap text-[#F7FAFF]">
               Understand your complete financial position.
             </h2>
 

@@ -4,15 +4,24 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { Menu, X, ArrowRight, ShieldCheck, LayoutDashboard } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowRight,
+  ShieldCheck,
+  LayoutDashboard,
+  ChevronDown,
+} from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { PRICED_SERVICES } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_NAV_LINKS = [
   { href: "/", label: "Home", exact: true },
-  { href: "/solutions", label: "Our Solutions" },
+  { href: "/services", label: "Services", hasDropdown: true },
+  { href: "/solutions", label: "Solutions" },
   { href: "/about", label: "About Us" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
@@ -20,6 +29,7 @@ const DESKTOP_NAV_LINKS = [
 
 const MOBILE_NAV_LINKS = [
   { href: "/", label: "Home", exact: true },
+  { href: "/services", label: "Services & Pricing" },
   { href: "/solutions", label: "Our Solutions" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/about", label: "About Us" },
@@ -34,10 +44,12 @@ export function SiteHeader() {
   const prefersReducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [servicesOpen, setServicesOpen] = React.useState(false);
 
   const drawerRef = React.useRef<HTMLDialogElement>(null);
   const scrollerRef = React.useRef<HTMLDivElement>(null);
   const sheetRef = React.useRef<HTMLElement>(null);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -46,6 +58,28 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close desktop Services dropdown on outside click or Escape
+  React.useEffect(() => {
+    if (!servicesOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [servicesOpen]);
+
   // Wire up native <dialog> swipeable scroll-snap drawer per Modern Web Guidance
   React.useEffect(() => {
     const drawer = drawerRef.current;
@@ -53,7 +87,10 @@ export function SiteHeader() {
     const sheet = sheetRef.current;
     if (!drawer || !scroller || !sheet) return;
 
-    const visibleThreshold = Math.max(0.002, 1 / Math.max(window.innerWidth, 320));
+    const visibleThreshold = Math.max(
+      0.002,
+      1 / Math.max(window.innerWidth, 320)
+    );
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1);
@@ -118,6 +155,7 @@ export function SiteHeader() {
   }, []);
 
   React.useEffect(() => {
+    setServicesOpen(false);
     if (drawerRef.current?.open) {
       drawerRef.current.close();
       setDrawerOpen(false);
@@ -125,7 +163,9 @@ export function SiteHeader() {
   }, [pathname]);
 
   const isLinkActive = (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    exact
+      ? pathname === href
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -137,10 +177,10 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            "pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border px-4 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-xl",
+            "pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-4 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-xl",
             scrolled
-              ? "border-[#78EEFF]/25 bg-[#020B1C]/84 shadow-[0_14px_45px_rgba(2,11,28,0.75),0_0_24px_rgba(0,217,255,0.1)]"
-              : "border-[#78EEFF]/20 bg-[#04122B]/52 shadow-[0_12px_38px_rgba(2,11,28,0.45),inset_0_1px_0_rgba(120,238,255,0.14)]"
+              ? "border-[#78EEFF]/25 bg-[#020B1C]/88 shadow-[0_14px_45px_rgba(2,11,28,0.75),0_0_24px_rgba(0,217,255,0.1)]"
+              : "border-[#78EEFF]/20 bg-[#04122B]/56 shadow-[0_12px_38px_rgba(2,11,28,0.45),inset_0_1px_0_rgba(120,238,255,0.14)]"
           )}
         >
           {/* Left: Brand Logo */}
@@ -148,13 +188,93 @@ export function SiteHeader() {
             <BrandLogo />
           </Link>
 
-          {/* Center: Minimal Desktop Navigation */}
+          {/* Center: Desktop Navigation with Services Dropdown */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-0.5"
           >
             {DESKTOP_NAV_LINKS.map((item) => {
               const active = isLinkActive(item.href, item.exact);
+
+              if (item.hasDropdown) {
+                return (
+                  <div
+                    key={item.href}
+                    ref={dropdownRef}
+                    className="relative"
+                    onMouseEnter={() => setServicesOpen(true)}
+                    onMouseLeave={() => setServicesOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-haspopup="menu"
+                      onClick={() => setServicesOpen((o) => !o)}
+                      className={cn(
+                        "relative inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-200 cursor-pointer",
+                        active || servicesOpen
+                          ? "text-[#F7FAFF]"
+                          : "text-[#B6C7DC] hover:text-[#F7FAFF] hover:bg-white/[0.05]"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 text-[#78EEFF] transition-transform duration-200",
+                          servicesOpen && "rotate-180"
+                        )}
+                        aria-hidden="true"
+                      />
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#78EEFF] via-[#00D9FF] to-[#168BFF] shadow-[0_0_10px_#00D9FF]"
+                        />
+                      )}
+                    </button>
+
+                    {servicesOpen && (
+                      <div className="absolute left-1/2 top-full z-50 w-[340px] -translate-x-1/2 pt-3">
+                        <div
+                          role="menu"
+                          className="dz-glass-elevated rounded-2xl p-2 shadow-[0_24px_60px_rgba(2,11,28,0.85)]"
+                        >
+                          <div className="space-y-0.5">
+                            {PRICED_SERVICES.map((svc) => (
+                              <Link
+                                key={svc.slug}
+                                role="menuitem"
+                                href={`/services/${svc.slug}`}
+                                onClick={() => setServicesOpen(false)}
+                                className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-colors hover:bg-[#00D9FF]/12"
+                              >
+                                <span className="font-medium text-[#F7FAFF]">
+                                  {svc.title}
+                                </span>
+                                <span className="shrink-0 font-display text-xs font-bold text-[#78EEFF]">
+                                  {svc.priceAed}
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                          <div className="mt-1.5 border-t border-[#64BEFF]/15 pt-1.5">
+                            <Link
+                              role="menuitem"
+                              href="/services"
+                              onClick={() => setServicesOpen(false)}
+                              className="flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold text-[#78EEFF] hover:bg-[#00D9FF]/12"
+                            >
+                              <span>View All Services &amp; Pricing</span>
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={item.href}
@@ -179,41 +299,39 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Right: Auth & Assessment CTA */}
+          {/* Right: Portal / Sign In + No-Login Free Assessment CTA */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {user ? (
               <Link
                 href="/portal"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-gradient-to-r from-[#00D9FF] via-[#168BFF] to-[#00D9FF] bg-[length:200%_100%] px-5 text-xs font-display font-semibold text-[#020B1C] shadow-[0_0_22px_rgba(0,217,255,0.34)] transition-all duration-300 hover:bg-[position:100%_0] hover:shadow-[0_0_30px_rgba(0,217,255,0.52)]"
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-medium text-[#78EEFF] hover:bg-white/[0.06] transition-colors"
               >
                 <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
-                Customer Portal
+                Portal
               </Link>
             ) : (
-              <>
-                <Link
-                  href="/login"
-                  className="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-[#C5D5E8] hover:text-[#F7FAFF] transition-colors"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/register"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00D9FF] via-[#168BFF] to-[#00D9FF] bg-[length:200%_100%] px-5 text-[13px] font-display font-semibold text-[#020B1C] shadow-[0_0_24px_rgba(0,217,255,0.38)] transition-all duration-300 hover:bg-[position:100%_0] hover:shadow-[0_0_32px_rgba(0,217,255,0.58)]"
-                >
-                  Free Assessment
-                </Link>
-              </>
+              <Link
+                href="/login"
+                className="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-[#C5D5E8] hover:text-[#F7FAFF] transition-colors"
+              >
+                Sign In
+              </Link>
             )}
+            <Link
+              href="/free-assessment"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00D9FF] via-[#168BFF] to-[#00D9FF] bg-[length:200%_100%] px-5 text-[13px] font-display font-semibold text-[#020B1C] shadow-[0_0_24px_rgba(0,217,255,0.38)] transition-all duration-300 hover:bg-[position:100%_0] hover:shadow-[0_0_32px_rgba(0,217,255,0.58)]"
+            >
+              Free Assessment
+            </Link>
           </div>
 
           {/* Compact Mobile Controls */}
           <div className="flex items-center gap-2 lg:hidden">
             <Link
-              href={user ? "/portal" : "/register"}
+              href="/free-assessment"
               className="inline-flex min-h-[38px] items-center rounded-full bg-gradient-to-r from-[#00D9FF] to-[#168BFF] px-3.5 text-xs font-display font-bold text-[#020B1C] shadow-[0_0_16px_rgba(0,217,255,0.3)]"
             >
-              {user ? "Portal" : "Assessment"}
+              Assessment
             </Link>
             <button
               type="button"
@@ -268,7 +386,7 @@ export function SiteHeader() {
                     onClick={closeDrawer}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-medium transition-colors",
+                      "flex min-h-[46px] items-center justify-between rounded-xl px-4 text-[15px] font-medium transition-colors",
                       active
                         ? "bg-[#00D9FF]/14 text-[#78EEFF]"
                         : "text-[#F7FAFF] hover:bg-[#0B1E38]/80"
@@ -284,30 +402,50 @@ export function SiteHeader() {
                   </Link>
                 );
               })}
+
+              {/* Quick priced service links in drawer */}
+              <div className="mt-3 rounded-2xl border border-[#64BEFF]/15 bg-[#020B1C]/55 p-3">
+                <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#78EEFF]">
+                  Service Fees (Excl. 5% VAT)
+                </p>
+                <div className="space-y-0.5">
+                  {PRICED_SERVICES.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      href={`/services/${svc.slug}`}
+                      onClick={closeDrawer}
+                      className="flex items-center justify-between rounded-lg px-2 py-2 text-xs text-[#D2E2F5] hover:bg-[#0B1E38]/80"
+                    >
+                      <span>{svc.title}</span>
+                      <span className="font-display font-bold text-[#78EEFF]">
+                        {svc.priceAed}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="border-t border-[#64BEFF]/15 p-5 pb-safe space-y-3">
+              <Link href="/free-assessment" onClick={closeDrawer} className="block">
+                <Button className="w-full rounded-full" variant="primary">
+                  Free Assessment
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </Link>
               {user ? (
                 <Link href="/portal" onClick={closeDrawer} className="block">
-                  <Button className="w-full rounded-full" variant="primary">
+                  <Button className="w-full rounded-full" variant="secondary">
                     <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                     Open Customer Portal
                   </Button>
                 </Link>
               ) : (
-                <>
-                  <Link href="/register" onClick={closeDrawer} className="block">
-                    <Button className="w-full rounded-full" variant="primary">
-                      Free Assessment
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Button>
-                  </Link>
-                  <Link href="/login" onClick={closeDrawer} className="block">
-                    <Button className="w-full rounded-full" variant="secondary">
-                      Sign In
-                    </Button>
-                  </Link>
-                </>
+                <Link href="/login" onClick={closeDrawer} className="block">
+                  <Button className="w-full rounded-full" variant="secondary">
+                    Customer Sign In
+                  </Button>
+                </Link>
               )}
               <p className="flex items-center justify-center gap-1.5 pt-1 text-xs text-[#A7B8CC]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#00D9FF]" aria-hidden="true" />

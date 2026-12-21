@@ -151,3 +151,51 @@ export function Meter({
         </div>
     );
 }
+
+type RevealWordsProps = {
+    as?: ElementType;
+    text: string;
+    delay?: number;
+    stagger?: number;
+    accentFrom?: number;
+    accentClassName?: string;
+    className?: string;
+};
+
+/** Reveals text word-by-word with stagger when scrolled into view. */
+export function RevealWords({
+    as,
+    text,
+    delay = 0,
+    stagger = 70,
+    accentFrom,
+    accentClassName = "",
+    className = "",
+}: RevealWordsProps) {
+    const Tag = (as ?? "h2") as ElementType;
+    const [ref, seen] = useInView<HTMLElement>();
+    const words = text.trim().split(/\s+/);
+
+    return (
+        <Tag ref={ref} className={className}>
+            {words.map((word, idx) => {
+                const isAccented = accentFrom !== undefined && idx >= accentFrom;
+                return (
+                    <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom">
+                        <span
+                            className={`inline-block transition-all duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none ${
+                                seen
+                                    ? "translate-y-0 opacity-100 blur-0"
+                                    : "translate-y-full opacity-0 blur-[4px]"
+                            } ${isAccented ? accentClassName : ""}`}
+                            style={{ transitionDelay: `${delay + idx * stagger}ms` }}
+                        >
+                            {word}
+                        </span>
+                        {idx < words.length - 1 ? "\u00A0" : ""}
+                    </span>
+                );
+            })}
+        </Tag>
+    );
+}

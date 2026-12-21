@@ -23,7 +23,7 @@ const PREP_ITEMS = [
 export default function HowItWorksPage() {
   return (
     <MarketingShell>
-      <section className="py-16 sm:py-22">
+      <section className="pt-28 pb-16 sm:pt-32 sm:pb-22">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <Badge tone="cyan">How DebZero Works</Badge>

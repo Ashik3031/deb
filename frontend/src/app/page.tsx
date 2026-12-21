@@ -7,6 +7,7 @@ import { StrategySection } from "@/components/home/StrategySection";
 import { TrustSection } from "@/components/home/TrustSection";
 import { FutureSection } from "@/components/home/FutureSection";
 import { FinalTrustStripSection } from "@/components/home/FinalTrustStripSection";
+import { TestimonialsScroll } from "@/components/home/TestimonialSection";
 
 export default function HomePage() {
   return (
@@ -18,6 +19,7 @@ export default function HomePage() {
         <SolutionSection />
         <StrategySection />
         <TrustSection />
+        <TestimonialsScroll />
         <FinalTrustStripSection />
         <FutureSection />
 

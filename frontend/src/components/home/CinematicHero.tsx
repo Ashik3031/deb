@@ -248,10 +248,10 @@ export function CinematicHero() {
               )}`}
             >
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#C5D5E8] backdrop-blur-md">
+                {/* <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#C5D5E8] backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />
                   Confidential debt advisory · UAE
-                </span>
+                </span> */}
                 <h1 className="mt-5 font-display text-[clamp(2.2rem,10.4vw,3.4rem)] font-medium leading-[0.96] tracking-[-0.045em] text-[#F7FAFF] sm:text-[clamp(3.4rem,5.6vw,5rem)]">
                   <Line delay={0.12} reduce={reduce}>Your debt doesn’t</Line>
                   <Line delay={0.22} reduce={reduce}>define your future.</Line>
@@ -414,7 +414,7 @@ export function CinematicHero() {
                   </div>
                   <div className="mt-6">
                     <Link
-                      href="/register"
+                      href="/free-assessment"
                       className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-white px-6 text-sm font-medium text-[#020B1C] transition-colors hover:bg-[#78EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78EEFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#020B1C]"
                     >
                       Start your assessment
@@ -498,8 +498,8 @@ export function CinematicHero() {
                   type="button"
                   onClick={() => setActiveChapter(idx)}
                   className={`flex-1 cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-colors ${idx === activeChapter
-                      ? "border-[#00D9FF] bg-[#00D9FF]/15 text-[#F7FAFF]"
-                      : "border-[#64BEFF]/18 bg-[#07162D]/80 text-[#A7B8CC] hover:border-[#64BEFF]/40"
+                    ? "border-[#00D9FF] bg-[#00D9FF]/15 text-[#F7FAFF]"
+                    : "border-[#64BEFF]/18 bg-[#07162D]/80 text-[#A7B8CC] hover:border-[#64BEFF]/40"
                     }`}
                 >
                   <span className="block font-semibold text-[#78EEFF]">{ch.step}</span>
@@ -513,7 +513,7 @@ export function CinematicHero() {
             <Button variant="secondary" onClick={() => setStoryOpen(false)}>
               Close
             </Button>
-            <Link href="/register" onClick={() => setStoryOpen(false)}>
+            <Link href="/free-assessment" onClick={() => setStoryOpen(false)}>
               <Button variant="primary" className="w-full sm:w-auto">
                 Start Confidential Assessment
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

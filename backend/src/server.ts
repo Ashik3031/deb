@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { connectDatabase, isMongoConnected } from "./config/db.js";
+import { ensureDemoAccount } from "./services/seedDemo.js";
 import authRoutes from "./routes/auth.js";
 import casesRoutes from "./routes/cases.js";
 import notificationsRoutes from "./routes/notifications.js";
@@ -80,6 +81,7 @@ app.use(
 
 async function start() {
   await connectDatabase();
+  await ensureDemoAccount();
   app.listen(env.port, () => {
     console.log(`[DebZero API] Listening on http://localhost:${env.port}`);
   });

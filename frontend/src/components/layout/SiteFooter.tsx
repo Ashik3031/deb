@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { SERVICES } from "@/lib/content";
+import { PRICED_SERVICES } from "@/lib/content";
 
 const PLATFORM_LINKS = [
   { href: "/about", label: "About DebZero" },
@@ -24,7 +24,7 @@ const HEADING =
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-[#64BEFF]/15 bg-[#020B1C] text-[#A7B8CC]">
-      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+      <div className="w-full px-5 pt-16 sm:px-8 lg:px-12 xl:px-16 lg:pt-20">
         {/* Top: brand + link columns */}
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-4">
@@ -40,9 +40,9 @@ export function SiteFooter() {
           <nav aria-label="Advisory services" className="lg:col-span-3">
             <h2 className={HEADING}>Services</h2>
             <ul className="mt-5 space-y-3 text-sm">
-              {SERVICES.map((s) => (
+              {PRICED_SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/solutions/${s.slug}`} className={LINK}>
+                  <Link href={`/services/${s.slug}`} className={LINK}>
                     {s.title}
                   </Link>
                 </li>
@@ -78,7 +78,7 @@ export function SiteFooter() {
         </div>
 
         {/* Disclosure: plain text, no card */}
-        <p className="mt-14 max-w-4xl border-t border-[#64BEFF]/15 pt-6 text-xs leading-relaxed text-[#A7B8CC]/80">
+        <p className="mt-14 border-t border-[#64BEFF]/15 pt-6 text-xs leading-relaxed text-[#A7B8CC]/80">
           <span className="text-[#F7FAFF]">
             Important Regulatory &amp; Advisory Disclosure:
           </span>{" "}

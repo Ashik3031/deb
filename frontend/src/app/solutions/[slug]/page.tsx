@@ -47,7 +47,7 @@ export default async function ServiceDetailPage({
 
   return (
     <MarketingShell>
-      <section className="py-12 sm:py-20">
+      <section className="pt-28 pb-12 sm:pt-32 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/solutions"
