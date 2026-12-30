@@ -1,11 +1,12 @@
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "971504821930";
 
-export interface PricedService {
+export const OFFICIAL_EMAIL = "hello@debzero.com";
+export const UAE_DESK_HOURS = "Sunday – Friday, 9:00 AM – 6:00 PM GST";
+
+export interface CoreService {
   slug: string;
   title: string;
-  priceAed: string;
-  priceNumeric: number;
   audience: "Individual" | "SME Business" | "Individual & SME";
   badge: string;
   tagline: string;
@@ -17,48 +18,84 @@ export interface PricedService {
   disclaimer: string;
 }
 
+export type PricedService = CoreService;
+
 export const SERVICE_PROCESS_STEPS = [
   {
     number: "01",
     title: "Intake",
+    subtitle: "Confidential snapshot without sign-in",
     description:
-      "Share your basic financial snapshot confidentially—no account login required to start.",
+      "Share your current challenges and basic financial snapshot confidentially—no account login required to start.",
+    whatHappens: [
+      "Select the challenges you are facing and share your preferred contact channel.",
+      "Our UAE advisory desk reviews your initial submission discreetly.",
+      "Receive a clear confirmation reference before any next step.",
+    ],
+    whatToPrepare: "A rough list of active cards, loans, or recent notices.",
   },
   {
     number: "02",
     title: "Assess",
+    subtitle: "Complete financial & priority review",
     description:
-      "Our UAE specialists review your active obligations, cash flow, and immediate priorities.",
+      "Our UAE specialists review your active obligations, cash flow, and immediate priorities to map realistic pathways.",
+    whatHappens: [
+      "Every active bank liability and monthly commitment is organised into one clear overview.",
+      "We assess affordability and identify which advisory track fits your stage.",
+      "All applicable service charges are communicated clearly in writing during consultation before you proceed.",
+    ],
+    whatToPrepare: "Recent monthly statements and approximate income/expense outline.",
   },
   {
     number: "03",
     title: "Validate",
+    subtitle: "Documentation & explicit authorisation",
     description:
-      "We verify statements, lender requirements, and realistic pathways before taking action.",
+      "We verify statements, lender requirements, and written consent before initiating any structured coordination.",
+    whatHappens: [
+      "We obtain your authorisation before communicating with any creditor on your behalf.",
+      "Supporting hardship, restructuring, or settlement files are organised cleanly.",
+      "Every milestone and expectation is explained clearly with no false promises.",
+    ],
+    whatToPrepare: "Supporting income records, bank correspondence, or formal notices if applicable.",
   },
   {
     number: "04",
     title: "Settle",
+    subtitle: "Structured coordination & direct payment",
     description:
-      "Execute structured deferment, restructuring, or settlement coordination with clarity.",
+      "Execute structured deferment, restructuring, or settlement coordination with clarity at every step.",
+    whatHappens: [
+      "Proposals and bank correspondence are tracked stage by stage.",
+      "Settlement payments are made directly to your bank or creditor—DebZero never collects settlement funds.",
+      "You stay informed with timely updates throughout the advisory process.",
+    ],
+    whatToPrepare: "Written lender confirmations and formal clearance letters.",
   },
   {
     number: "05",
     title: "Rebuild",
+    subtitle: "Credit health & long-term clarity",
     description:
-      "Protect your progress with disciplined credit health habits and long-term stability.",
+      "Protect your progress with disciplined repayment tracking, clearance verification, and sustainable financial habits.",
+    whatHappens: [
+      "Confirm closure letters and formal liability release records.",
+      "Establish a practical monthly budget and credit health routine.",
+      "Optionally continue staying on top of monthly commitments with DebZero 360°.",
+    ],
+    whatToPrepare: "Your ongoing monthly commitment calendar and savings goals.",
   },
 ];
 
-export const PRICED_SERVICES: PricedService[] = [
+export const CORE_SERVICES: CoreService[] = [
   {
     slug: "early-deferment",
-    title: "Early deferment",
-    priceAed: "AED 299",
-    priceNumeric: 299,
+    title: "Early Deferment",
     audience: "Individual",
     badge: "Proactive Relief",
-    tagline: "Request structured short-term payment relief before accounts fall overdue.",
+    tagline:
+      "Request structured short-term payment relief before accounts fall overdue.",
     summary:
       "Designed for UAE residents facing temporary cash-flow pressure who want to proactively organize bank deferment requests before late fees, missed-payment marks, or collection calls begin.",
     idealFor: [
@@ -79,16 +116,15 @@ export const PRICED_SERVICES: PricedService[] = [
     ],
     turnaround: "2–4 working days after intake validation.",
     disclaimer:
-      "One-time service fee of AED 299, exclusive of 5% VAT. Deferment approval and grace periods are determined solely by each respective UAE financial institution.",
+      "All applicable service charges are communicated clearly during your consultation before you proceed. Deferment approval and grace periods are determined solely by each respective UAE financial institution.",
   },
   {
     slug: "settlement-and-restructuring",
-    title: "Settlement & restructuring",
-    priceAed: "AED 2,999",
-    priceNumeric: 2999,
+    title: "Settlement & Restructuring",
     audience: "Individual",
-    badge: "Most Popular",
-    tagline: "Comprehensive individual debt restructuring and settlement advisory across UAE banks.",
+    badge: "Core Advisory",
+    tagline:
+      "Comprehensive individual debt restructuring and settlement advisory across UAE banks.",
     summary:
       "End-to-end advisory for individuals managing multiple credit cards, personal loans, or overdue facilities—mapping sustainable repayment restructuring or structured settlement options.",
     idealFor: [
@@ -110,16 +146,15 @@ export const PRICED_SERVICES: PricedService[] = [
     ],
     turnaround: "5–10 working days for complete assessment and strategy dossier.",
     disclaimer:
-      "One-time service fee of AED 2,999, exclusive of 5% VAT. Restructuring terms, tenure extensions, and settlement waivers are decided strictly by individual lenders; DebZero does not guarantee specific discounts.",
+      "All applicable service charges are communicated clearly during your consultation before you proceed. Restructuring terms, tenure extensions, and settlement waivers are decided strictly by individual lenders; DebZero does not guarantee discounts or approvals.",
   },
   {
     slug: "sme-settlement-and-restructuring",
-    title: "SME settlement & restructuring",
-    priceAed: "AED 5,999",
-    priceNumeric: 5999,
+    title: "SME Settlement & Restructuring",
     audience: "SME Business",
     badge: "Business Advisory",
-    tagline: "Structured multi-facility debt restructuring and settlement guidance for UAE SMEs.",
+    tagline:
+      "Structured multi-facility debt restructuring and settlement guidance for UAE SMEs.",
     summary:
       "Specialized commercial advisory for UAE business owners and SMEs managing business loans, working capital facilities, trade credit, and personal guarantee exposure.",
     idealFor: [
@@ -141,16 +176,15 @@ export const PRICED_SERVICES: PricedService[] = [
     ],
     turnaround: "7–12 working days following receipt of business financials.",
     disclaimer:
-      "One-time service fee of AED 5,999, exclusive of 5% VAT. Commercial facility modifications remain subject to individual bank credit committee approvals.",
+      "All applicable service charges are communicated clearly during your consultation before you proceed. Commercial facility modifications remain subject to individual bank credit committee approvals.",
   },
   {
     slug: "credit-health-guidance",
-    title: "Credit health guidance",
-    priceAed: "AED 499",
-    priceNumeric: 499,
+    title: "Credit Health Guidance",
     audience: "Individual",
     badge: "Credit Clarity",
-    tagline: "Understand your AECB profile, optimize utilization, and rebuild credit confidence.",
+    tagline:
+      "Understand your AECB profile, optimize utilization, and rebuild credit confidence.",
     summary:
       "Focused advisory session and action roadmap helping UAE residents interpret credit health factors, reduce revolving utilization drag, and build a clean trajectory after financial stress.",
     idealFor: [
@@ -171,16 +205,15 @@ export const PRICED_SERVICES: PricedService[] = [
     ],
     turnaround: "3–5 working days.",
     disclaimer:
-      "One-time service fee of AED 499, exclusive of 5% VAT. DebZero provides independent financial education and guidance; credit bureau scores are calculated solely by Al Etihad Credit Bureau (AECB).",
+      "All applicable service charges are communicated clearly during your consultation before you proceed. DebZero provides independent financial education and guidance; credit bureau scores are calculated solely by Al Etihad Credit Bureau (AECB).",
   },
   {
     slug: "legal-assisted-support",
-    title: "Legal-assisted support",
-    priceAed: "AED 4,999",
-    priceNumeric: 4999,
+    title: "Legal-Assisted Support",
     audience: "Individual & SME",
     badge: "Escalated Cases",
-    tagline: "Structured case preparation and coordination alongside licensed UAE legal partners.",
+    tagline:
+      "Structured case preparation and coordination alongside licensed UAE legal partners.",
     summary:
       "High-care advisory for complex or escalated debt situations involving formal legal notices, bounced cheque concerns, or civil case coordination—ensuring your financial documentation is organized for licensed UAE legal counsel.",
     idealFor: [
@@ -202,7 +235,143 @@ export const PRICED_SERVICES: PricedService[] = [
     ],
     turnaround: "Priority triage within 24–48 working hours.",
     disclaimer:
-      "One-time service fee of AED 4,999, exclusive of 5% VAT. DebZero is a debt advisory platform and not a law firm; formal legal representation and court filings are conducted exclusively by licensed UAE legal counsel.",
+      "All applicable service charges are communicated clearly during your consultation before you proceed. DebZero is a debt advisory platform and not a law firm; formal legal representation and court filings are conducted exclusively by licensed UAE legal counsel.",
+  },
+];
+
+export const PRICED_SERVICES = CORE_SERVICES;
+
+export interface SituationChoice {
+  id: string;
+  label: string;
+  pathway: string;
+  mappedServiceSlug: string | null;
+  iconKey:
+    | "credit-card"
+    | "calendar-clock"
+    | "briefcase-off"
+    | "alert-circle"
+    | "phone-incoming"
+    | "scale"
+    | "building"
+    | "activity"
+    | "compass";
+}
+
+export const SITUATION_CHOICES: SituationChoice[] = [
+  {
+    id: "credit-cards",
+    label: "I am struggling with credit card payments.",
+    pathway: "Settlement & Restructuring",
+    mappedServiceSlug: "settlement-and-restructuring",
+    iconKey: "credit-card",
+  },
+  {
+    id: "monthly-emis",
+    label: "My monthly EMIs are becoming difficult.",
+    pathway: "Restructuring assessment",
+    mappedServiceSlug: "settlement-and-restructuring",
+    iconKey: "calendar-clock",
+  },
+  {
+    id: "job-loss",
+    label: "I recently lost my job.",
+    pathway: "Financial hardship assessment",
+    mappedServiceSlug: "settlement-and-restructuring",
+    iconKey: "briefcase-off",
+  },
+  {
+    id: "miss-next-payment",
+    label: "I may miss my next payment.",
+    pathway: "Early Deferment",
+    mappedServiceSlug: "early-deferment",
+    iconKey: "alert-circle",
+  },
+  {
+    id: "collection-calls",
+    label: "I am receiving collection calls.",
+    pathway: "Debt advisory assessment",
+    mappedServiceSlug: "settlement-and-restructuring",
+    iconKey: "phone-incoming",
+  },
+  {
+    id: "legal-notice",
+    label: "I have received a legal notice.",
+    pathway: "Legal-Assisted Support",
+    mappedServiceSlug: "legal-assisted-support",
+    iconKey: "scale",
+  },
+  {
+    id: "business-struggling",
+    label: "My business is struggling financially.",
+    pathway: "SME Advisory",
+    mappedServiceSlug: "sme-settlement-and-restructuring",
+    iconKey: "building",
+  },
+  {
+    id: "improve-credit",
+    label: "I want to improve my credit health.",
+    pathway: "Credit Health Guidance",
+    mappedServiceSlug: "credit-health-guidance",
+    iconKey: "activity",
+  },
+  {
+    id: "unsure-start",
+    label: "I am unsure where to start.",
+    pathway: "Free Assessment",
+    mappedServiceSlug: null,
+    iconKey: "compass",
+  },
+];
+
+export const CUSTOMER_PROTECTION_COMMITMENTS = [
+  {
+    id: "money-stays-with-you",
+    title: "Your Money Stays With You",
+    answer:
+      "Settlement payments are made directly to your bank or creditor. DebZero does not collect settlement funds.",
+  },
+  {
+    id: "privacy-matters",
+    title: "Your Privacy Matters",
+    answer:
+      "Your personal and financial information is handled confidentially and responsibly.",
+  },
+  {
+    id: "consent-comes-first",
+    title: "Your Consent Comes First",
+    answer:
+      "We obtain your authorisation before communicating with creditors on your behalf.",
+  },
+  {
+    id: "no-false-promises",
+    title: "No False Promises",
+    answer:
+      "We do not guarantee discounts, settlement approvals or debt reductions.",
+  },
+  {
+    id: "transparent-service-fees",
+    title: "Transparent Service Fees",
+    answer:
+      "All applicable service charges are communicated before you proceed.",
+  },
+  {
+    id: "security-matters",
+    title: "Your Security Matters",
+    answer:
+      "We will never ask for your banking passwords, PINs, CVVs or OTPs.",
+  },
+  {
+    id: "no-pressure",
+    title: "No Pressure, No Judgment",
+    answer:
+      "We respect your circumstances and your right to make informed decisions.",
+  },
+  {
+    id: "stay-informed",
+    title: "You Stay Informed",
+    answer:
+      "Track your case progress and receive updates throughout the advisory process.",
   },
 ];
 
@@ -246,7 +415,8 @@ export const SERVICES: ServiceDefinition[] = [
       "Restructuring Readiness Checklist",
       "Dedicated Portal Case Tracking",
     ],
-    expectedTimeline: "Initial strategy review typically within 5–10 working days after complete intake.",
+    expectedTimeline:
+      "Initial strategy review typically within 5–10 working days after complete intake.",
     importantNote:
       "Restructuring terms are always subject to individual lender policies and eligibility criteria. DebZero provides independent advisory and preparation support and does not guarantee lender approval.",
   },
@@ -275,7 +445,8 @@ export const SERVICES: ServiceDefinition[] = [
       "Communication & Clearance Checklist",
       "Milestone Tracking via Customer Portal",
     ],
-    expectedTimeline: "Assessment completed following document readiness; external timelines depend on lender review cycles.",
+    expectedTimeline:
+      "Assessment completed following document readiness; external timelines depend on lender review cycles.",
     importantNote:
       "Settlement outcomes and any waiver or discount terms are determined solely by the respective creditor. DebZero never promises guaranteed reductions or specific settlement percentages.",
   },
@@ -331,7 +502,8 @@ export const SERVICES: ServiceDefinition[] = [
       "90-Day Stability Milestones",
       "Ongoing Wellness Check-in Schedule",
     ],
-    expectedTimeline: "Onboarding session within 5 working days, followed by structured monthly checkpoints.",
+    expectedTimeline:
+      "Onboarding session within 5 working days, followed by structured monthly checkpoints.",
     importantNote:
       "Financial wellness coaching focuses on personal budgeting and debt management education rather than investment or securities advice.",
   },
@@ -504,31 +676,37 @@ export const FAQ_ITEMS = [
     category: "Getting Started",
     question: "Who is DebZero designed to help?",
     answer:
-      "DebZero supports individuals in the UAE who are managing multiple credit cards, personal loans, overdue commitments, or high monthly repayment pressure and want confidential, professional advisory to map out a structured path forward.",
+      "DebZero supports individuals and SMEs in the UAE who are managing multiple credit cards, personal loans, overdue commitments, or high monthly repayment pressure and want confidential, professional advisory to map out a structured path forward.",
   },
   {
     category: "Getting Started",
     question: "Is DebZero a bank or a direct lender?",
     answer:
-      "No. DebZero is an independent debt advisory and financial wellness platform. We do not issue loans or credit cards. Our focus is helping you understand your complete position, evaluate realistic strategies, and stay organized throughout resolution.",
+      "No. DebZero is an independent debt advisory and financial wellness platform. We do not issue loans or credit cards, and settlement payments are always made directly to your bank or creditor—DebZero does not collect settlement funds.",
+  },
+  {
+    category: "Consultation & Fees",
+    question: "How are advisory service fees communicated?",
+    answer:
+      "Your initial assessment is free and requires no sign-in. Because each case varies, all applicable advisory service charges are communicated clearly in writing during your consultation before you decide to proceed.",
   },
   {
     category: "Process & Outcomes",
     question: "Does DebZero guarantee a specific debt reduction or bank approval?",
     answer:
-      "No. Every restructuring, repayment modification, or settlement decision is made solely by the relevant financial institution based on its policies and your verified circumstances. We never promise guaranteed savings or guaranteed settlement outcomes—we provide transparent, disciplined advisory and preparation.",
+      "No. Every restructuring, repayment modification, or settlement decision is made solely by the relevant financial institution based on its policies and your verified circumstances. We never promise guaranteed savings, discounts, or approvals.",
   },
   {
-    category: "Process & Outcomes",
-    question: "How do I track my advisory request after registering?",
+    category: "DebZero 360°",
+    question: "How does the DebZero 360° trial and subscription work?",
     answer:
-      "Once you create your account and submit a request, you receive a unique case reference (e.g., DZ-2026-XXXXXX) inside the mobile-first DebZero Customer Portal. You can view your current stage across all 5 milestones, complete action checklists, read advisor updates, and message your advisory desk securely.",
+      "DebZero 360° Personal Plan is AED 19.99/month after a 30-day free trial for new customers (or 3 months complimentary for existing DebZero advisory customers). You can start without a card; saving a payment method alone never authorises a charge, explicit opt-in is required for automatic renewal, and you can cancel anytime inside your customer dashboard.",
   },
   {
     category: "Privacy & Security",
     question: "How is my personal and financial information protected?",
     answer:
-      "Confidentiality is foundational to DebZero. Customer sessions use secure HTTP-only cookies, passwords are encrypted with bcrypt, and sensitive portal data is never stored in public offline caches. We do not share your enquiry details with third parties without your explicit authorization.",
+      "Confidentiality is foundational to DebZero. We will never ask for your banking passwords, PINs, CVVs, or OTPs. Customer sessions use secure HTTP-only cookies, passwords are encrypted with bcrypt, and we never share your details with third parties without your authorisation. Contact us anytime at hello@debzero.com.",
   },
   {
     category: "Customer Portal & App",

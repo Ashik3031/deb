@@ -7,9 +7,9 @@ import { HAIR, PANEL_BG } from "@/components/home/sectionPrimitives";
 import { Reveal } from "@/components/home/ScrollFx";
 
 export const metadata: Metadata = {
-  title: "Free Debt Assessment — No Login Required",
+  title: "Free Debt Assessment — No Sign-In Required",
   description:
-    "Complete a confidential 90-second UAE debt assessment with DebZero without creating an account. Get a personalized service recommendation and transparent pricing.",
+  "Complete a confidential 90-second UAE debt assessment with DebZero without creating an account. Explore realistic service pathways tailored to your situation.",
 };
 
 const ASSURANCES = [
@@ -89,7 +89,7 @@ export default function FreeAssessmentPage() {
             Already a DebZero client?{" "}
             <Link href="/login" className={LINK}>Sign in to your Customer Portal</Link>
             {" "}or{" "}
-            <Link href="/services" className={LINK}>view transparent pricing</Link>.
+            <Link href="/services" className={LINK}>explore our core services</Link>.
           </p>
         </div>
       </section>

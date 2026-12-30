@@ -1,30 +1,34 @@
-import { ChallengeSection } from "./ChallengeSection";
-import { SolutionSection } from "./SolutionSection";
-import { StrategySection } from "./StrategySection";
-import { TrustSection } from "./TrustSection";
-import { FutureSection } from "./FutureSection";
-import { FinalTrustStripSection } from "./FinalTrustStripSection";
+import { CredibilityStripSection } from "./CredibilityStripSection";
+import { SupportComparisonSection } from "./SupportComparisonSection";
+import { SituationFinderSection } from "./SituationFinderSection";
+import { CoreServicesSection } from "./CoreServicesSection";
+import { DebZero360Section } from "./DebZero360Section";
+import { CustomerProtectionSection } from "./CustomerProtectionSection";
 import { TestimonialsScroll } from "./TestimonialSection";
+import { FutureSection } from "./FutureSection";
 
 export {
-  ChallengeSection,
-  SolutionSection,
-  StrategySection,
-  TrustSection,
+  CredibilityStripSection,
+  SupportComparisonSection,
+  SituationFinderSection,
+  CoreServicesSection,
+  DebZero360Section,
+  CustomerProtectionSection,
+  TestimonialsScroll,
   FutureSection,
-  FinalTrustStripSection,
 };
 
 export function HomeSections() {
   return (
     <>
-      <ChallengeSection />
-      <SolutionSection />
-      <StrategySection />
-      <TrustSection />
+      <CredibilityStripSection />
+      <SupportComparisonSection />
+      <SituationFinderSection />
+      <CoreServicesSection />
+      <DebZero360Section />
+      <CustomerProtectionSection />
       <TestimonialsScroll />
       <FutureSection />
-      <FinalTrustStripSection />
     </>
   );
 }

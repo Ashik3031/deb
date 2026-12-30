@@ -6,14 +6,19 @@ import { Bell, CheckCheck, Clock, ArrowRight } from "lucide-react";
 import { api } from "@/lib/api";
 import type { NotificationItem } from "@/lib/types";
 import { formatDateTime } from "@/lib/utils";
-import { GlassPanel } from "@/components/ui/GlassPanel";
-import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
-import { Skeleton, EmptyState } from "@/components/ui/States";
+import {
+  AppBadge,
+  AppCard,
+  usePortalTheme,
+} from "@/components/portal/PortalThemeContext";
 import { useToast } from "@/components/ui/ToastProvider";
+import { cn } from "@/lib/utils";
 
 export default function PortalNotificationsPage() {
   const { pushToast } = useToast();
+  const { theme } = usePortalTheme();
+  const isLight = theme === "light";
+
   const [items, setItems] = React.useState<NotificationItem[]>([]);
   const [loading, setLoading] = React.useState(true);
 
@@ -44,90 +49,120 @@ export default function PortalNotificationsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#F7FAFF] sm:text-3xl">
-            Notifications
+          <h1 className="font-display text-xl font-bold tracking-tight text-[var(--app-text)] sm:text-2xl">
+            Alerts &amp; Updates
           </h1>
-          <p className="mt-1 text-sm text-[#A7B8CC]">
-            Case milestone updates and account security alerts.
+          <p className="mt-0.5 text-xs text-[var(--app-text-muted)] sm:text-sm">
+            Case milestone updates and account security notifications.
           </p>
         </div>
         {unreadCount > 0 && (
-          <Button
-            size="sm"
-            variant="secondary"
+          <button
+            type="button"
             onClick={handleMarkAllRead}
-            className="w-full sm:w-auto"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--app-border-strong)] bg-[var(--app-surface)] px-4 text-xs font-semibold text-[var(--app-text)] transition-colors hover:border-[var(--app-accent)]"
           >
-            <CheckCheck className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />
+            <CheckCheck className="h-4 w-4 text-[var(--app-accent)]" aria-hidden="true" />
             Mark All Read ({unreadCount})
-          </Button>
+          </button>
         )}
       </div>
 
       {loading ? (
         <div className="space-y-3">
-          <Skeleton className="h-24" />
-          <Skeleton className="h-24" />
-        </div>
-      ) : items.length === 0 ? (
-        <EmptyState
-          icon={<Bell className="h-7 w-7" aria-hidden="true" />}
-          title="No Notifications Yet"
-          description="You will be notified here whenever your advisory case status changes or security updates occur."
-        />
-      ) : (
-        <div className="space-y-3">
-          {items.map((n) => (
-            <GlassPanel
-              key={n.id}
-              className={`p-5 transition-colors ${
-                !n.read ? "border-[#00D9FF]/40 bg-[#0B1E38]/85" : ""
-              }`}
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {!n.read && <Badge tone="cyan">New</Badge>}
-                    <Badge tone="slate">{n.category}</Badge>
-                    <span className="inline-flex items-center gap-1 text-xs text-[#A7B8CC]">
-                      <Clock className="h-3 w-3" aria-hidden="true" />
-                      {formatDateTime(n.createdAt)}
-                    </span>
-                  </div>
-                  <h2 className="font-display text-base font-bold text-[#F7FAFF]">
-                    {n.title}
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[#A7B8CC]">
-                    {n.body}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {n.caseId && (
-                    <Link href={`/portal/requests/${n.caseId}`}>
-                      <Button size="sm" variant="outline">
-                        View Case
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Button>
-                    </Link>
-                  )}
-                  {!n.read && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => handleMarkRead(n.id)}
-                    >
-                      Mark Read
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </GlassPanel>
+          {[0, 1].map((k) => (
+            <div
+              key={k}
+              className="h-24 animate-pulse rounded-3xl border border-[var(--app-border)] bg-[var(--app-surface)]"
+            />
           ))}
         </div>
+      ) : items.length === 0 ? (
+        <AppCard className="p-8 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--app-surface-2)] text-[var(--app-accent)]">
+            <Bell className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <h2 className="mt-4 font-display text-base font-bold text-[var(--app-text)]">
+            No Notifications Yet
+          </h2>
+          <p className="mx-auto mt-1 max-w-sm text-xs text-[var(--app-text-muted)] sm:text-sm">
+            You will be notified here whenever your advisory case status changes
+            or security updates occur.
+          </p>
+        </AppCard>
+      ) : (
+        <AppCard className="overflow-hidden">
+          <ul className="divide-y divide-[var(--app-border)]">
+            {items.map((n) => (
+              <li
+                key={n.id}
+                className={cn(
+                  "p-4 sm:p-5 transition-colors",
+                  !n.read &&
+                    (isLight ? "bg-sky-50/55" : "bg-[#00D9FF]/[0.06]")
+                )}
+              >
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={cn(
+                        "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
+                        !n.read
+                          ? isLight
+                            ? "bg-sky-100 text-sky-700"
+                            : "bg-[#00D9FF]/20 text-[#78EEFF]"
+                          : "bg-[var(--app-surface-2)] text-[var(--app-text-soft)]"
+                      )}
+                    >
+                      <Bell className="h-4 w-4" aria-hidden="true" />
+                    </span>
+
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {!n.read && <AppBadge tone="accent">New</AppBadge>}
+                        <AppBadge tone="slate">{n.category}</AppBadge>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[var(--app-text-soft)]">
+                          <Clock className="h-3 w-3" aria-hidden="true" />
+                          {formatDateTime(n.createdAt)}
+                        </span>
+                      </div>
+                      <h2 className="font-display text-sm font-bold text-[var(--app-text)] sm:text-base">
+                        {n.title}
+                      </h2>
+                      <p className="text-xs leading-relaxed text-[var(--app-text-muted)] sm:text-sm">
+                        {n.body}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pl-12 shrink-0 sm:pl-0">
+                    {n.caseId && (
+                      <Link
+                        href={`/portal/requests/${n.caseId}`}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3.5 text-xs font-semibold text-[var(--app-text)] hover:border-[var(--app-accent)]"
+                      >
+                        View Case
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+                    {!n.read && (
+                      <button
+                        type="button"
+                        onClick={() => handleMarkRead(n.id)}
+                        className="min-h-[36px] cursor-pointer rounded-full px-3 text-xs font-semibold text-[var(--app-accent)] hover:bg-[var(--app-accent-soft)]"
+                      >
+                        Mark Read
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </AppCard>
       )}
     </div>
   );

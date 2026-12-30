@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { PRICED_SERVICES } from "@/lib/content";
+import { CORE_SERVICES, OFFICIAL_EMAIL, UAE_DESK_HOURS } from "@/lib/content";
 
 const PLATFORM_LINKS = [
+  { href: "/debzero-360", label: "DebZero 360°" },
   { href: "/about", label: "About DebZero" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/resources", label: "Financial Education" },
   { href: "/faq", label: "FAQ" },
-  { href: "/login", label: "Customer Portal" },
+  { href: "/login", label: "Sign In" },
 ];
 
 const LEGAL_LINKS = [
@@ -33,14 +34,15 @@ export function SiteFooter() {
             </Link>
             <p className="max-w-xs text-sm leading-relaxed">
               Journey Towards Zero Debt. Confidential debt advisory and
-              financial wellness guidance for individuals across the UAE.
+              financial wellness guidance for individuals and businesses across
+              the UAE.
             </p>
           </div>
 
           <nav aria-label="Advisory services" className="lg:col-span-3">
             <h2 className={HEADING}>Services</h2>
             <ul className="mt-5 space-y-3 text-sm">
-              {PRICED_SERVICES.map((s) => (
+              {CORE_SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className={LINK}>
                     {s.title}
@@ -68,11 +70,11 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm">
               <li>Dubai, United Arab Emirates</li>
               <li>
-                <Link href="/contact" className={LINK}>
-                  advisory@debzero.ae
-                </Link>
+                <a href={`mailto:${OFFICIAL_EMAIL}`} className={LINK}>
+                  {OFFICIAL_EMAIL}
+                </a>
               </li>
-              <li>Sun – Fri, 9:00 AM – 6:00 PM GST</li>
+              <li>{UAE_DESK_HOURS}</li>
             </ul>
           </div>
         </div>
@@ -84,11 +86,11 @@ export function SiteFooter() {
           </span>{" "}
           DebZero provides independent debt advisory, restructuring preparation,
           and financial wellness guidance. DebZero is not a licensed bank,
-          lender, or legal firm and does not issue credit or guarantee debt
-          reductions, settlement discounts, or lender approvals. Any
-          illustrative financial figures presented on this platform are for
-          educational demonstration only. Outcomes depend on individual
-          circumstances and financial institution policies in the UAE.
+          lender, or legal firm, does not collect settlement funds, and does not
+          issue credit or guarantee debt reductions, settlement discounts, or
+          lender approvals. All applicable advisory service charges are
+          communicated clearly before you proceed. Any illustrative financial
+          figures presented on this platform are for demonstration only.
         </p>
 
         {/* Bottom bar */}
@@ -115,7 +117,7 @@ export function SiteFooter() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
           style={{
             backgroundImage:
-              "radial-gradient(60% 70% at 50% 100%, rgba(0,217,255,0.14), transparent 70%)",
+              "radial-gradient(60% 70% at 50% 100%, rgba(0,217,255,0.14), rgba(139,92,246,0.08) 50%, transparent 72%)",
           }}
         />
         <p

@@ -9,8 +9,12 @@ import {
   Clock,
   AlertCircle,
 } from "lucide-react";
-import { GlassPanel } from "@/components/ui/GlassPanel";
-import { Badge } from "@/components/ui/Badge";
+import {
+  AppBadge,
+  AppCard,
+  usePortalTheme,
+} from "@/components/portal/PortalThemeContext";
+import { cn } from "@/lib/utils";
 
 const PHASE2_DOCUMENT_CATEGORIES = [
   {
@@ -40,99 +44,115 @@ const PHASE2_DOCUMENT_CATEGORIES = [
 ];
 
 export default function PortalDocumentsPage() {
+  const { theme } = usePortalTheme();
+  const isLight = theme === "light";
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#F7FAFF] sm:text-3xl">
+          <h1 className="font-display text-xl font-bold tracking-tight text-[var(--app-text)] sm:text-2xl">
             Documents Vault
           </h1>
-          <p className="mt-1 text-sm text-[#A7B8CC]">
+          <p className="mt-0.5 text-xs text-[var(--app-text-muted)] sm:text-sm">
             Structured document checklist prepared for DebZero Phase 2 secure
             uploads.
           </p>
         </div>
-        <Badge tone="blue">Phase 2 Interface Preview</Badge>
+        <AppBadge tone="accent">Phase 2 Preview</AppBadge>
       </div>
 
       {/* Phase 2 honest status banner */}
-      <GlassPanel elevated className="p-5 sm:p-6">
+      <AppCard elevated className="p-5 sm:p-6">
         <div className="flex items-start gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/35 bg-[#00D9FF]/12 text-[#78EEFF]">
+          <span
+            className={cn(
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl",
+              isLight
+                ? "bg-sky-50 text-sky-600"
+                : "bg-[#00D9FF]/15 text-[#78EEFF]"
+            )}
+          >
             <Lock className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="font-display text-lg font-bold text-[#F7FAFF]">
+            <h2 className="font-display text-base font-bold text-[var(--app-text)] sm:text-lg">
               Encrypted Document Uploads Activate in Phase 2
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#A7B8CC]">
-              Direct file uploads are intentionally disabled until encrypted
-              document storage and verification workflows are activated for your
-              account. Below is the exact checklist of documents typically
-              reviewed during advisory so you can prepare in advance.
+            <p className="mt-1 text-xs leading-relaxed text-[var(--app-text-muted)] sm:text-sm">
+              Direct file uploads remain disabled until encrypted document
+              storage and verification workflows activate for your account.
+              Prepare the checklist below in advance.
             </p>
           </div>
         </div>
 
-        {/* Upload & Verification State Legend */}
-        <div className="mt-5 grid gap-2.5 sm:grid-cols-3 border-t border-[#64BEFF]/14 pt-4 text-xs">
-          <div className="flex items-center gap-2 text-[#A7B8CC]">
-            <UploadCloud className="h-4 w-4 text-[#78EEFF]" aria-hidden="true" />
+        <div className="mt-4 grid gap-2.5 border-t border-[var(--app-border)] pt-4 text-xs sm:grid-cols-3">
+          <div className="flex items-center gap-2 text-[var(--app-text-muted)]">
+            <UploadCloud className="h-4 w-4 text-[var(--app-accent)]" aria-hidden="true" />
             <span>Upload State: Required / Uploaded</span>
           </div>
-          <div className="flex items-center gap-2 text-[#A7B8CC]">
-            <Clock className="h-4 w-4 text-amber-300" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[var(--app-text-muted)]">
+            <Clock className="h-4 w-4 text-amber-500" aria-hidden="true" />
             <span>Verification: In Review / Action Needed</span>
           </div>
-          <div className="flex items-center gap-2 text-[#A7B8CC]">
-            <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[var(--app-text-muted)]">
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-hidden="true" />
             <span>Confirmed: Verified by Advisory Desk</span>
           </div>
         </div>
-      </GlassPanel>
+      </AppCard>
 
-      {/* Required Documents Checklist Preview */}
-      <div className="grid gap-4 sm:grid-cols-2">
+      {/* Checklist Cards */}
+      <div className="grid gap-3.5 sm:grid-cols-2">
         {PHASE2_DOCUMENT_CATEGORIES.map((doc) => (
-          <GlassPanel key={doc.name} className="p-5 flex flex-col justify-between gap-4">
+          <AppCard
+            key={doc.name}
+            className="flex flex-col justify-between gap-4 p-5"
+          >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#64BEFF]/25 bg-[#020B1C]/70 text-[#78EEFF]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--app-surface-2)] text-[var(--app-accent)]">
                   <FileText className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <Badge tone="slate">{doc.status}</Badge>
+                <AppBadge tone="slate">{doc.status}</AppBadge>
               </div>
-              <h3 className="mt-3.5 font-display text-base font-bold text-[#F7FAFF]">
+              <h3 className="mt-3.5 font-display text-sm font-bold text-[var(--app-text)] sm:text-base">
                 {doc.name}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#A7B8CC]">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--app-text-muted)]">
                 {doc.description}
               </p>
             </div>
-            <div className="rounded-lg border border-dashed border-[#64BEFF]/25 bg-[#020B1C]/50 px-3.5 py-2.5 text-xs text-[#A7B8CC] flex items-center justify-between">
+            <div className="flex items-center justify-between rounded-xl border border-dashed border-[var(--app-border-strong)] bg-[var(--app-surface-2)]/60 px-3.5 py-2.5 text-xs text-[var(--app-text-muted)]">
               <span>Secure upload slot</span>
-              <span className="text-[#78EEFF]/80 font-medium">Coming in Phase 2</span>
+              <span className="font-semibold text-[var(--app-accent)]">
+                Coming in Phase 2
+              </span>
             </div>
-          </GlassPanel>
+          </AppCard>
         ))}
       </div>
 
-      {/* Additional Document Requests Area */}
-      <GlassPanel className="p-5 sm:p-6">
+      {/* Additional Document Requests */}
+      <AppCard className="p-5">
         <div className="flex items-start gap-3">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#00D9FF]" aria-hidden="true" />
+          <AlertCircle
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--app-accent)]"
+            aria-hidden="true"
+          />
           <div>
-            <h2 className="font-display text-base font-bold text-[#F7FAFF]">
+            <h2 className="font-display text-sm font-bold text-[var(--app-text)] sm:text-base">
               Additional Document Requests
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#A7B8CC]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--app-text-muted)]">
               No additional document requests are pending for your cases. When
-              Phase 2 uploads launch, any advisor-requested files will appear
-              here with clear verification states.
+              Phase 2 launches, any advisor-requested files will appear here
+              with clear verification states.
             </p>
           </div>
         </div>
-      </GlassPanel>
+      </AppCard>
     </div>
   );
 }

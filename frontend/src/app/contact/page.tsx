@@ -18,8 +18,8 @@ const DETAILS = [
   {
     icon: Mail,
     label: "Advisory email",
-    value: "advisory@debzero.ae",
-    href: "mailto:advisory@debzero.ae",
+    value: "hello@debzero.com",
+    href: "mailto:hello@debzero.com",
   },
   { icon: Clock, label: "UAE desk hours", value: "Sunday – Friday, 9:00 AM – 6:00 PM GST" },
   { icon: MapPin, label: "Location", value: "Dubai, United Arab Emirates" },

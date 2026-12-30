@@ -30,11 +30,15 @@ router.post("/", async (req, res, next) => {
     }
 
     const enquiry = await repository.createEnquiry(parsed.data);
+    console.info(
+      `[DebZero Enquiry -> hello@debzero.com] ${enquiry.id} | ${parsed.data.topic} | ${parsed.data.fullName} <${parsed.data.email}>`
+    );
     res.status(201).json({
       ok: true,
       enquiryId: enquiry.id,
+      recipient: "hello@debzero.com",
       message:
-        "Thank you. Your confidential enquiry has been received by the DebZero UAE advisory team.",
+        "Thank you. Your confidential enquiry has been routed to hello@debzero.com and received by the DebZero UAE advisory team.",
     });
   } catch (err) {
     next(err);

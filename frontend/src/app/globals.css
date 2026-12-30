@@ -40,11 +40,9 @@ html {
 }
 
 body {
-  background: radial-gradient(
-      1200px 600px at 50% -10%,
+  background: radial-gradient(1200px 600px at 50% -10%,
       rgba(22, 139, 255, 0.14),
-      transparent 65%
-    ),
+      transparent 65%),
     var(--dz-bg);
   color: var(--dz-text);
   font-family: var(--font-sans);
@@ -70,11 +68,9 @@ h4,
 
 /* Surface & glassmorphism utilities */
 .dz-glass {
-  background: linear-gradient(
-    145deg,
-    rgba(11, 30, 56, 0.78) 0%,
-    rgba(7, 22, 45, 0.64) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(11, 30, 56, 0.78) 0%,
+      rgba(7, 22, 45, 0.64) 100%);
   border: 1px solid var(--dz-border);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -84,11 +80,9 @@ h4,
 }
 
 .dz-glass-elevated {
-  background: linear-gradient(
-    155deg,
-    rgba(14, 38, 70, 0.88) 0%,
-    rgba(7, 22, 45, 0.78) 100%
-  );
+  background: linear-gradient(155deg,
+      rgba(14, 38, 70, 0.88) 0%,
+      rgba(7, 22, 45, 0.78) 100%);
   border: 1px solid rgba(100, 190, 255, 0.28);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -106,10 +100,8 @@ h4,
 }
 
 .dz-grid-bg {
-  background-image: linear-gradient(
-      rgba(100, 190, 255, 0.045) 1px,
-      transparent 1px
-    ),
+  background-image: linear-gradient(rgba(100, 190, 255, 0.045) 1px,
+      transparent 1px),
     linear-gradient(90deg, rgba(100, 190, 255, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
 }
@@ -146,20 +138,24 @@ h4,
 
 /* Opt-in ambient animations (respects prefers-reduced-motion cleanly) */
 @keyframes dz-float {
+
   0%,
   100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-8px);
   }
 }
 
 @keyframes dz-pulse-glow {
+
   0%,
   100% {
     opacity: 0.55;
   }
+
   50% {
     opacity: 0.95;
   }
@@ -169,6 +165,7 @@ h4,
   0% {
     background-position: 0% 50%;
   }
+
   100% {
     background-position: 200% 50%;
   }
@@ -312,6 +309,7 @@ dialog.dz-modal::backdrop {
     0% {
       --drawer-backdrop: 1;
     }
+
     100% {
       --drawer-backdrop: 0;
     }
@@ -325,4 +323,108 @@ dialog.dz-modal::backdrop {
 
 .pt-safe {
   padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Customer Portal App-Level Theme System (Light default + Dark toggle)      */
+/*  Strictly scoped to .portal-app so public marketing pages remain dark.     */
+/* -------------------------------------------------------------------------- */
+.portal-app {
+  color-scheme: light;
+  --app-bg: #f4f6fb;
+  --app-surface: #ffffff;
+  --app-surface-2: #f1f5f9;
+  --app-surface-hover: #e8eef6;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+  --app-text: #0f172a;
+  --app-text-muted: #475569;
+  --app-text-soft: #64748b;
+  --app-accent: #0284c7;
+  --app-accent-strong: #0369a1;
+  --app-accent-soft: rgba(2, 132, 199, 0.1);
+  --app-accent-border: rgba(2, 132, 199, 0.28);
+  --app-shadow: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 20px -8px rgba(15, 23, 42, 0.08);
+  --app-shadow-elevated: 0 2px 6px rgba(15, 23, 42, 0.05),
+    0 14px 34px -12px rgba(15, 23, 42, 0.12);
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  overscroll-behavior-y: contain;
+}
+
+.portal-app[data-portal-theme="dark"] {
+  color-scheme: dark;
+  --app-bg: #030d1e;
+  --app-surface: #07162d;
+  --app-surface-2: #0c1f3d;
+  --app-surface-hover: #112a4f;
+  --app-border: rgba(100, 190, 255, 0.16);
+  --app-border-strong: rgba(100, 190, 255, 0.3);
+  --app-text: #f7faff;
+  --app-text-muted: #a7b8cc;
+  --app-text-soft: #7f95ae;
+  --app-accent: #00d9ff;
+  --app-accent-strong: #78eeff;
+  --app-accent-soft: rgba(0, 217, 255, 0.13);
+  --app-accent-border: rgba(0, 217, 255, 0.36);
+  --app-shadow: 0 2px 8px rgba(0, 0, 0, 0.3),
+    0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  --app-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.42),
+    0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+.portal-card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.portal-card-elevated {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-elevated);
+}
+
+.portal-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 46px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  color: var(--app-text);
+  border-radius: 0.875rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.portal-input::placeholder {
+  color: var(--app-text-soft);
+}
+
+.portal-input:focus {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
+  outline: none;
+}
+
+.portal-app .dz-input {
+  background-color: var(--app-surface);
+  border-color: var(--app-border-strong);
+  color: var(--app-text);
+}
+
+.portal-app .dz-input::placeholder {
+  color: var(--app-text-soft);
+}
+
+.portal-app .dz-input:focus {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
