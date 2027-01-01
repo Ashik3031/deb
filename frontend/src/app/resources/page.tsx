@@ -18,11 +18,7 @@ export const metadata: Metadata = {
     "Explore UAE financial wellness guides, debt-to-burden ratio clarity tools, and structured repayment insights from DebZero.",
 };
 
-// Free to use under the Unsplash License
-const unsplash = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=75`;
-
-const HERO_PHOTO = unsplash("1713461983836-de0a45009424");
+const HERO_PHOTO = "/images/resources-financial-clarity.jpg";
 
 const GRID_LINES =
   "linear-gradient(rgba(100,190,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(100,190,255,0.12) 1px, transparent 1px)";
@@ -30,19 +26,19 @@ const GRID_LINES =
 const TOPICS = [
   {
     icon: Scale,
-    image: unsplash("1549923746-c502d488b3ea"),
+    image: "/images/about-dubai-skyline.jpg",
     title: "UAE credit obligations",
     text: "Understand what you owe across cards and loans, and what each commitment asks of you.",
   },
   {
     icon: Wallet,
-    image: unsplash("1765648636199-5209ecbaf9a8"),
+    image: "/images/resources-financial-clarity.jpg",
     title: "Cash-flow planning",
     text: "See how monthly income and repayments fit together before pressure builds.",
   },
   {
     icon: BookOpen,
-    image: unsplash("1775163024488-e88e4a71179f"),
+    image: "/images/contact-advisory-lounge.jpg",
     title: "Preparing to restructure",
     text: "Know what to gather and what to expect before a constructive conversation.",
   },

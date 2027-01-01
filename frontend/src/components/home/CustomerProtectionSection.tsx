@@ -7,7 +7,6 @@ import {
   HeartHandshake,
   KeyRound,
   Lock,
-  Plus,
   ReceiptText,
   Scale,
   Wallet,
@@ -28,105 +27,142 @@ const COMMITMENT_ICONS = [
 ];
 
 export function CustomerProtectionSection() {
-  const [openId, setOpenId] = React.useState<string | null>(
-    CUSTOMER_PROTECTION_COMMITMENTS[0].id
-  );
+  const [active, setActive] = React.useState(0);
+  const itemRefs = React.useRef<(HTMLLIElement | null)[]>([]);
+
+  // The commitment closest to the middle of the screen is the active one
+  React.useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const middle = window.innerHeight / 2;
+      let best = 0;
+      let bestDistance = Infinity;
+      itemRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const { top, height } = el.getBoundingClientRect();
+        const distance = Math.abs(top + height / 2 - middle);
+        if (distance < bestDistance) {
+          best = i;
+          bestDistance = distance;
+        }
+      });
+      setActive(best);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const total = CUSTOMER_PROTECTION_COMMITMENTS.length;
 
   return (
     <section
       id="customer-protection"
       aria-labelledby="customer-protection-heading"
-      className={`relative overflow-hidden border-t ${HAIR} py-16 shadow-[inset_0_1px_0_rgba(247,250,255,0.08)] lg:py-24`}
+      // overflow-clip (not overflow-hidden) keeps position: sticky working
+      className={`relative overflow-clip border-t ${HAIR} py-20 lg:py-28`}
       style={PANEL_BG}
     >
-      {/* Preserved bottom glow from FinalTrustStripSection with subtle purple blend */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(60% 55% at 80% 110%, rgba(0,217,255,0.18), transparent 70%), radial-gradient(45% 45% at 12% 10%, rgba(139,92,246,0.12), transparent 68%)",
+            "radial-gradient(60% 40% at 80% 105%, rgba(0,217,255,0.16), transparent 70%), radial-gradient(45% 30% at 12% 5%, rgba(139,92,246,0.12), transparent 68%)",
         }}
       />
 
-      <div
-        className={`${CONTAINER} relative grid gap-10 lg:grid-cols-12 lg:gap-14`}
-      >
-        {/* Left: Sticky intro + approved closing tagline */}
-        <Reveal className="lg:col-span-5">
+      <div className={`${CONTAINER} relative grid gap-12 lg:grid-cols-12 lg:gap-16`}>
+        {/* Left: stays in place while the commitments scroll past */}
+        <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <h2
-              id="customer-protection-heading"
-              className="font-display text-[clamp(1.75rem,3vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.035em] text-[#F7FAFF]"
+            <Reveal>
+              <h2
+                id="customer-protection-heading"
+                className="font-display text-[clamp(2rem,min(4vw,7vh),3.5rem)] font-medium leading-[1.06] tracking-[-0.04em] text-[#F7FAFF]"
+              >
+                Your trust is our responsibility.
+              </h2>
+              <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-[#D2E2F5]">
+                We understand that sharing your financial situation takes courage.
+                That&apos;s why we are committed to protecting your privacy,
+                respecting your choices and keeping you informed throughout your
+                journey.
+              </p>
+            </Reveal>
+
+            {/* Large icon that changes with the active commitment */}
+            <div
+              aria-hidden="true"
+              className="mt-8 hidden items-center gap-6 lg:flex [@media(max-height:660px)]:!hidden"
             >
-              Your trust is our responsibility.
-            </h2>
-            <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-[#D2E2F5]">
-              We understand that sharing your financial situation takes courage.
-              That&apos;s why we are committed to protecting your privacy,
-              respecting your choices and keeping you informed throughout your
-              journey.
-            </p>
-            <p className="mt-7 border-l-2 border-[#00D9FF] pl-4 font-display text-lg font-medium text-[#F7FAFF]">
+              <div className="relative h-24 w-24 shrink-0 rounded-[28px] border border-[#64BEFF]/20 bg-[#020B1C]/50 text-[#00D9FF]">
+                {CUSTOMER_PROTECTION_COMMITMENTS.map((item, i) => {
+                  const Icon = COMMITMENT_ICONS[i % COMMITMENT_ICONS.length];
+                  return (
+                    <Icon
+                      key={item.id}
+                      strokeWidth={1.25}
+                      className={`absolute inset-0 m-auto h-11 w-11 transition duration-500 motion-reduce:transition-none ${i === active
+                          ? "scale-100 rotate-0 opacity-100"
+                          : "scale-50 -rotate-12 opacity-0"
+                        }`}
+                    />
+                  );
+                })}
+              </div>
+              <div className="flex-1">
+                <p className="text-sm tabular-nums text-[#A7B8CC]">
+                  <span className="text-[#F7FAFF]">{active + 1}</span> of {total}
+                </p>
+                <div className="mt-3 h-px bg-white/15">
+                  <div
+                    className="h-px origin-left bg-[#00D9FF] transition-transform duration-500 motion-reduce:transition-none"
+                    style={{ transform: `scaleX(${(active + 1) / total})` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-8 border-l-2 border-[#00D9FF] pl-4 font-display text-lg font-medium text-[#F7FAFF]">
               Your finances. Your decisions. Our guidance.
             </p>
           </div>
-        </Reveal>
-
-        {/* Right: Single 8-item expandable accordion matching AboutPage accordion aesthetic */}
-        <div className="lg:col-span-7">
-          <div className="rounded-[28px] border border-white/12 bg-[#020B1C]/60 px-5 py-2 backdrop-blur-md sm:px-7">
-            {CUSTOMER_PROTECTION_COMMITMENTS.map((item, idx) => {
-              const Icon = COMMITMENT_ICONS[idx % COMMITMENT_ICONS.length];
-              const isOpen = openId === item.id;
-              const panelId = `protection-panel-${item.id}`;
-
-              return (
-                <div
-                  key={item.id}
-                  className={idx > 0 ? "border-t border-[#64BEFF]/15" : ""}
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-4.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78EEFF]"
-                    >
-                      <span className="flex items-center gap-3.5 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#64BEFF]/25 bg-[#07162D]/80 text-[#78EEFF]">
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span className="font-display text-[17px] font-medium tracking-[-0.02em] text-[#F7FAFF]">
-                          {item.title}
-                        </span>
-                      </span>
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[#78EEFF] transition-all duration-300 ${
-                          isOpen
-                            ? "rotate-45 border-[#00D9FF]/60 bg-[#00D9FF]/12"
-                            : "border-[#64BEFF]/25"
-                        }`}
-                      >
-                        <Plus className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    </button>
-                  </h3>
-
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      className="pb-5 pl-[3.25rem] pr-4 text-[15px] leading-relaxed text-[#D2E2F5]"
-                    >
-                      {item.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
         </div>
+
+        {/* Right: every commitment is open, and lights up as you reach it */}
+        <ol className="lg:col-span-7">
+          {CUSTOMER_PROTECTION_COMMITMENTS.map((item, i) => {
+            const Icon = COMMITMENT_ICONS[i % COMMITMENT_ICONS.length];
+            return (
+              <li
+                key={item.id}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                className={`border-t border-white/10 py-9 transition-opacity duration-500 first:border-t-0 motion-reduce:!opacity-100 lg:flex lg:min-h-[34vh] lg:flex-col lg:justify-center ${i === active ? "lg:opacity-100" : "lg:opacity-40"
+                  }`}
+              >
+                <Icon className="mb-4 h-6 w-6 text-[#78EEFF] lg:hidden" aria-hidden="true" />
+                <h3 className="font-display text-[clamp(1.4rem,2.4vw,2.125rem)] font-medium leading-[1.15] tracking-[-0.03em] text-[#F7FAFF]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#D2E2F5] lg:text-lg">
+                  {item.answer}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

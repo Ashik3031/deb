@@ -27,12 +27,8 @@ export const metadata: Metadata = {
   "Built on experience. Driven by understanding. Learn about DebZero’s story, vision, mission, values, and philosophy for debt resolution in the UAE.",
 };
 
-/* Preserved architectural Dubai skyline photography (no portraits or personal profiles) */
-const unsplash = (id: string, w = 1400) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
-
-const HERO_PHOTO = unsplash("1661630804516-10393c1bb0a8", 1600);
-const UAE_PHOTO = unsplash("1767041743706-fa96a08187a3", 1600);
+const HERO_PHOTO = "/images/about-dubai-skyline.jpg";
+const UAE_PHOTO = "/images/contact-advisory-lounge.jpg";
 
 const VALUES = [
   {

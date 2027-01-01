@@ -16,7 +16,7 @@ import {
   Scale,
 } from "lucide-react";
 import { SITUATION_CHOICES, type SituationChoice } from "@/lib/content";
-import { BTN_PRIMARY, CONTAINER, HAIR } from "./sectionPrimitives";
+import { BTN_PRIMARY, CONTAINER } from "./sectionPrimitives";
 import { Reveal } from "./ScrollFx";
 
 export const SITUATION_STORAGE_KEY = "debzero_selected_challenges";
@@ -59,6 +59,32 @@ export function SituationFinderSection() {
     }
   }, []);
 
+  // Scroll progress of the grid, used by CSS to bring the tiles in one by one
+  const gridRef = React.useRef<HTMLUListElement>(null);
+  React.useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = gridRef.current;
+      if (!el) return;
+      const vh = window.innerHeight;
+      const progress = (vh - el.getBoundingClientRect().top) / (vh * 0.6);
+      el.style.setProperty("--enter", String(Math.min(1, Math.max(0, progress))));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   function toggleChoice(id: string) {
     setSelected((prev) => {
       const next = prev.includes(id)
@@ -96,102 +122,112 @@ export function SituationFinderSection() {
     <section
       id="situation-finder"
       aria-labelledby="situation-finder-heading"
-      className="relative bg-[#07162D] py-16 lg:py-24"
+      className="relative bg-[#07162D] py-20 lg:py-32"
     >
       <div className={CONTAINER}>
         <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
+          <div className="mx-auto max-w-3xl text-center">
             <h2
               id="situation-finder-heading"
-              className="font-display text-[clamp(1.75rem,2.8vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.035em] text-[#F7FAFF]"
+              className="font-display text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.045em] text-[#F7FAFF]"
             >
               What brings you here today?
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#A7B8CC] sm:text-base">
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[#A7B8CC] sm:text-lg">
               Select the challenges you&apos;re facing, and let us help you
               explore your options.
             </p>
           </div>
         </Reveal>
 
-        {/* 9 selectable cards matching ChallengeSection glass DNA + purple highlight when selected */}
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {SITUATION_CHOICES.map((choice) => {
+        <ul
+          ref={gridRef}
+          className="mx-auto mt-14 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {SITUATION_CHOICES.map((choice, index) => {
             const Icon = ICONS[choice.iconKey];
             const isSelected = selected.includes(choice.id);
+            // Tiles further down and to the right arrive slightly later
+            const delay = Math.floor(index / 3) * 0.14 + (index % 3) * 0.07;
+            const t = `clamp(0, calc((var(--enter, 1) - ${delay}) * 2.5), 1)`;
 
             return (
-              <button
+              <li
                 key={choice.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => toggleChoice(choice.id)}
-                className={`group relative flex min-h-[82px] cursor-pointer items-center gap-3.5 rounded-[22px] border p-4.5 text-left backdrop-blur-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] ${
-                  isSelected
-                    ? "border-[#A78BFA] bg-[#8B5CF6]/18 shadow-[0_0_28px_rgba(139,92,246,0.22),inset_0_1px_0_rgba(233,213,255,0.22)]"
-                    : `${HAIR} bg-[#64BEFF]/[0.04] shadow-[inset_0_1px_0_rgba(247,250,255,0.08)] hover:-translate-y-0.5 hover:border-[#A78BFA]/45`
-                }`}
+                style={{
+                  opacity: t,
+                  transform: `translateY(calc((1 - ${t}) * 56px))`,
+                }}
               >
-                <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                    isSelected
-                      ? "border-[#C4B5FD]/70 bg-[#8B5CF6]/25 text-[#E9D5FF]"
-                      : "border-[#64BEFF]/25 bg-[#020B1C]/60 text-[#78EEFF]"
-                  }`}
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => toggleChoice(choice.id)}
+                  className={`group flex h-full min-h-[148px] w-full cursor-pointer flex-col justify-between gap-6 rounded-[28px] p-6 text-left transition duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] ${isSelected
+                      ? "bg-[#8B5CF6]/20 ring-1 ring-inset ring-[#A78BFA]"
+                      : "bg-white/[0.04] hover:bg-white/[0.08]"
+                    }`}
                 >
-                  <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-                </span>
-
-                <span className="flex-1 text-[14.5px] font-medium leading-snug text-[#F7FAFF]">
-                  {choice.label}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all ${
-                    isSelected
-                      ? "border-[#C4B5FD] bg-[#8B5CF6] text-white"
-                      : "border-[#64BEFF]/25 bg-[#020B1C]/50 text-transparent"
-                  }`}
-                >
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-              </button>
+                  <span className="flex w-full items-start justify-between">
+                    <span
+                      className={`transition duration-300 group-hover:scale-110 ${isSelected ? "text-[#E9D5FF]" : "text-[#78EEFF]"
+                        }`}
+                    >
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-6 w-6 items-center justify-center rounded-full transition duration-300 ${isSelected
+                          ? "scale-100 bg-[#8B5CF6] text-white"
+                          : "scale-90 border border-white/20 text-transparent"
+                        }`}
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                  </span>
+                  <span className="text-lg font-medium leading-snug tracking-[-0.02em] text-[#F7FAFF]">
+                    {choice.label}
+                  </span>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={handleContinue}
-            className={`${BTN_PRIMARY} cursor-pointer`}
-          >
-            <span>Explore My Solutions</span>
-            {selected.length > 0 && (
-              <span className="rounded-full bg-[#020B1C]/15 px-2.5 py-0.5 text-xs font-semibold text-[#020B1C]">
-                {selected.length}
-              </span>
-            )}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          {selected.length > 0 && (
+        {/* Stays within reach while the tiles are on screen */}
+        <div className="pointer-events-none sticky bottom-5 z-10 mt-10 flex justify-center">
+          <div className="pointer-events-auto flex flex-col items-center gap-2 rounded-full sm:flex-row">
             <button
               type="button"
-              onClick={() => {
-                setSelected([]);
-                try {
-                  window.sessionStorage.removeItem(SITUATION_STORAGE_KEY);
-                } catch {
-                  // ignore
-                }
-              }}
-              className="cursor-pointer rounded-full px-4 py-2 text-xs font-medium text-[#A7B8CC] hover:text-[#F7FAFF]"
+              onClick={handleContinue}
+              className={`${BTN_PRIMARY} cursor-pointer shadow-[0_8px_32px_rgba(2,11,28,0.6)]`}
             >
-              Clear selection
+              <span>Explore My Solutions</span>
+              {selected.length > 0 && (
+                <span className="rounded-full bg-[#020B1C]/15 px-2.5 py-0.5 text-xs font-semibold text-[#020B1C]">
+                  {selected.length}
+                </span>
+              )}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-          )}
+
+            {selected.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelected([]);
+                  try {
+                    window.sessionStorage.removeItem(SITUATION_STORAGE_KEY);
+                  } catch {
+                    // ignore
+                  }
+                }}
+                className="cursor-pointer rounded-full bg-[#020B1C]/90 px-4 py-2 text-xs font-medium text-[#A7B8CC] hover:text-[#F7FAFF]"
+              >
+                Clear selection
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </section>

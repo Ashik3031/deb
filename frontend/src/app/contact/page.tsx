@@ -10,9 +10,7 @@ export const metadata: Metadata = {
   description: "Connect confidentially with the DebZero UAE debt advisory desk.",
 };
 
-// Free to use under the Unsplash License
-const PHOTO =
-  "https://images.unsplash.com/photo-1775163024488-e88e4a71179f?auto=format&fit=crop&w=1400&q=75";
+const PHOTO = "/images/contact-advisory-lounge.jpg";
 
 const DETAILS = [
   {

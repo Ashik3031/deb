@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, CircleAlert } from "lucide-react";
-import { CONTAINER, FloatCard, HAIR, PANEL_BG } from "./sectionPrimitives";
+import { CONTAINER } from "./sectionPrimitives";
 import { Reveal } from "./ScrollFx";
 
 const COMPARISON = {
@@ -30,147 +30,220 @@ const COMPARISON = {
   },
 };
 
+const COUNT = COMPARISON.before.items.length;
+
+// Where each row starts before it settles: [x px, y px, rotate deg]
+const SCATTER = [
+  [-70, 6, -6],
+  [64, 8, 5],
+  [-36, 6, 4],
+  [80, 10, -5],
+  [-78, 22, 6],
+  [40, 38, -4],
+];
+
+const PINNED_QUERY =
+  "(min-width: 1024px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)";
+
+// Scroll progress (0 to 1) at which row i turns into its "With DebZero" version
+const resolveAt = (i: number) => 0.52 + i * 0.06;
+
 const SPOTLIGHT =
-  "conic-gradient(from 200deg at 22% -8%, transparent 0deg, rgba(120,238,255,0.20) 18deg, transparent 42deg)";
+  "conic-gradient(from 200deg at 22% -8%, transparent 0deg, rgba(120,238,255,0.16) 18deg, transparent 42deg)";
 const TOP_WASH =
-  "radial-gradient(60% 45% at 50% 0%, rgba(22,139,255,0.22), rgba(139,92,246,0.08) 55%, transparent 72%)";
-const GRID_LINES =
-  "linear-gradient(rgba(100,190,255,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(100,190,255,0.10) 1px, transparent 1px)";
+  "radial-gradient(60% 45% at 50% 0%, rgba(22,139,255,0.20), rgba(139,92,246,0.07) 55%, transparent 72%)";
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 export function SupportComparisonSection() {
-  const [mode, setMode] = React.useState<"before" | "with">("before");
-  const isWith = mode === "with";
-  const active = COMPARISON[mode];
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const [pinned, setPinned] = React.useState(false);
+  const [resolved, setResolved] = React.useState(0);
+
+  React.useEffect(() => {
+    const media = window.matchMedia(PINNED_QUERY);
+    const sync = () => setPinned(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!pinned || !el) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const { top, height } = el.getBoundingClientRect();
+      const progress = clamp(-top / (height - window.innerHeight));
+      const settle = clamp((progress - 0.06) / 0.38);
+      // 1 = fully scattered, 0 = neatly stacked
+      el.style.setProperty("--chaos", String((1 - settle) ** 2));
+      let count = 0;
+      while (count < COUNT && progress >= resolveAt(count)) count++;
+      setResolved(count);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      el.style.removeProperty("--chaos");
+    };
+  }, [pinned]);
+
+  const isWith = pinned ? resolved >= COUNT / 2 : resolved === COUNT;
+
+  const select = (withDebZero: boolean) => {
+    const el = sectionRef.current;
+    if (!pinned || !el) {
+      setResolved(withDebZero ? COUNT : 0);
+      return;
+    }
+    // When pinned, the toggle scrolls to that point in the story
+    const { top, height } = el.getBoundingClientRect();
+    const progress = withDebZero ? 0.9 : 0.47;
+    window.scrollTo({
+      top: window.scrollY + top + (height - window.innerHeight) * progress,
+      behavior: "smooth",
+    });
+  };
+
+  const message = (
+    <div>
+      <h2
+        id="support-comparison-heading"
+        className="font-display text-[clamp(2rem,min(4.2vw,7.5vh),3.75rem)] font-medium leading-[1.05] tracking-[-0.045em] text-[#F7FAFF]"
+      >
+        <span className="block">Too many calls.</span>
+        <span className="block">Too many emails.</span>
+        <span className="block">Too much stress.</span>
+      </h2>
+      <p
+        className={`mt-4 font-display text-[clamp(1.25rem,3.4vh,1.75rem)] font-medium text-[#78EEFF] transition-opacity duration-500 ${!pinned || resolved > 0 ? "opacity-100" : "opacity-25"
+          }`}
+      >
+        Let us take care of it.
+      </p>
+      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#D2E2F5]">
+        Managing multiple bank liabilities, overdue payments and constant
+        follow-ups can be overwhelming. Let DebZero help you manage
+        communication with your banks, organise your financial commitments and
+        explore realistic repayment solutions.
+      </p>
+      <p className="mt-5 text-[15px] font-medium text-[#78EEFF]">
+        You focus on your life. We&apos;ll help you find a way forward.
+      </p>
+    </div>
+  );
+
+  const board = (
+    <div>
+      <div
+        role="group"
+        aria-label="Compare experience before and with DebZero"
+        className="relative z-10 mx-auto grid w-full max-w-xs grid-cols-2 rounded-full bg-white/[0.07] p-1"
+      >
+        <span
+          aria-hidden="true"
+          className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#00D9FF] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isWith ? "translate-x-full" : "translate-x-0"
+            }`}
+        />
+        {[COMPARISON.before.label, COMPARISON.with.label].map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={isWith === (i === 1)}
+            onClick={() => select(i === 1)}
+            className={`relative cursor-pointer rounded-full py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78EEFF] ${isWith === (i === 1) ? "text-[#020B1C]" : "text-[#D2E2F5]"
+              }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <ul className="mx-auto mt-[clamp(1rem,4vh,2rem)] max-w-md space-y-2">
+        {COMPARISON.before.items.map((before, i) => {
+          const done = i < resolved;
+          const [x, y, r] = SCATTER[i % SCATTER.length];
+          return (
+            <li
+              key={before}
+              className="will-change-transform"
+              style={{
+                transform: `translate(calc(var(--chaos, 0) * ${x}px), calc(var(--chaos, 0) * ${y}px)) rotate(calc(var(--chaos, 0) * ${r}deg))`,
+              }}
+            >
+              <div
+                className={`flex min-h-[clamp(44px,7.5vh,58px)] items-center justify-between gap-4 rounded-2xl px-5 py-2 transition-colors duration-500 ${done
+                    ? "bg-white text-[#07162D]"
+                    : "border border-white/10 bg-[#0B2347] text-[#D2E2F5]"
+                  }`}
+              >
+                {/* Both labels share one grid cell and cross-fade */}
+                <span className="grid text-[15px] font-medium">
+                  {[before, COMPARISON.with.items[i]].map((text, side) => {
+                    const shown = done === (side === 1);
+                    return (
+                      <span
+                        key={text}
+                        aria-hidden={!shown}
+                        className={`col-start-1 row-start-1 transition duration-500 motion-reduce:transition-none ${shown
+                            ? "translate-y-0 opacity-100"
+                            : side === 1
+                              ? "translate-y-2 opacity-0"
+                              : "-translate-y-2 opacity-0"
+                          }`}
+                      >
+                        {text}
+                      </span>
+                    );
+                  })}
+                </span>
+                {done ? (
+                  <CheckCircle2 className="h-6 w-6 shrink-0 fill-[#34A56B] text-white" aria-hidden="true" />
+                ) : (
+                  <CircleAlert className="h-6 w-6 shrink-0 text-[#E0A030]" aria-hidden="true" />
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="support-comparison"
       aria-labelledby="support-comparison-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-[#020B1C] via-[#051226] to-[#07162D] py-16 lg:py-24"
+      // overflow-clip (not overflow-hidden) keeps position: sticky working
+      className="relative isolate overflow-clip bg-gradient-to-b from-[#020B1C] via-[#051226] to-[#07162D]"
+      style={pinned ? { height: "320vh" } : undefined}
     >
-      {/* Preserved lighting + perspective grid floor from ChallengeSection */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px]"
-        style={{ backgroundImage: `${SPOTLIGHT}, ${TOP_WASH}` }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[140px] -z-10 h-[460px] [perspective:600px]"
+        className={
+          pinned ? "sticky top-0 flex h-screen items-center pt-20" : "py-16 lg:py-24"
+        }
       >
         <div
-          className="h-full w-full origin-top [transform:rotateX(62deg)]"
-          style={{
-            backgroundImage: GRID_LINES,
-            backgroundSize: "56px 56px",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 85%)",
-            maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 85%)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ backgroundImage: `${SPOTLIGHT}, ${TOP_WASH}` }}
         />
-      </div>
-
-      <div className={CONTAINER}>
-        {/* Preserved PANEL_BG diamond-textured split panel + SolutionSection segmented toggle & white FloatCard */}
-        <Reveal>
-          <div
-            className={`relative grid gap-10 overflow-hidden rounded-[32px] border ${HAIR} p-6 shadow-[inset_0_1px_0_rgba(247,250,255,0.08)] sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14`}
-            style={PANEL_BG}
-          >
-            {/* Left: Approved Stress Message */}
-            <div className="lg:col-span-6">
-              <h2
-                id="support-comparison-heading"
-                className="font-display text-[clamp(1.85rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.04em] text-[#F7FAFF]"
-              >
-                Too many calls. Too many emails. Too much stress.
-              </h2>
-              <p className="mt-3 font-display text-xl font-medium text-[#78EEFF] sm:text-2xl">
-                Let us take care of it.
-              </p>
-              <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#D2E2F5]">
-                Managing multiple bank liabilities, overdue payments and
-                constant follow-ups can be overwhelming. Let DebZero help you
-                manage communication with your banks, organise your financial
-                commitments and explore realistic repayment solutions.
-              </p>
-              <p className="mt-6 border-t border-white/15 pt-5 text-[15px] font-medium text-[#78EEFF]">
-                You focus on your life. We&apos;ll help you find a way forward.
-              </p>
-            </div>
-
-            {/* Right: Integrated Before DebZero / With DebZero Toggle + White FloatCard */}
-            <div className="flex flex-col items-stretch lg:col-span-6">
-              {/* Preserved sliding-thumb segmented toggle from SolutionSection */}
-              <div
-                role="tablist"
-                aria-label="Compare experience before and with DebZero"
-                className="relative mb-5 inline-grid w-full max-w-sm self-center grid-cols-2 rounded-full border border-[#64BEFF]/25 bg-[#020B1C]/65 p-1 shadow-[inset_0_1px_0_rgba(247,250,255,0.06)] backdrop-blur-sm lg:self-end"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#00D9FF] shadow-[0_0_24px_rgba(0,217,255,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none ${
-                    isWith ? "translate-x-full" : "translate-x-0"
-                  }`}
-                />
-                {(
-                  [
-                    ["before", "Before DebZero"],
-                    ["with", "With DebZero"],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === key}
-                    onClick={() => setMode(key)}
-                    className={`relative z-10 cursor-pointer rounded-full px-4 py-2.5 text-[13.5px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78EEFF] ${
-                      mode === key
-                        ? "text-[#020B1C]"
-                        : "text-[#D2E2F5] hover:text-[#F7FAFF]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Single active state inside the site's signature white FloatCard */}
-              <FloatCard className="w-full p-2 sm:p-3">
-                <p className="px-4 pb-2 pt-3 text-xs font-medium uppercase tracking-[0.14em] text-[#5B6B80]">
-                  {active.label}
-                </p>
-                <ul role="tabpanel">
-                  {active.items.map((line, i) => (
-                    <li
-                      key={line}
-                      className={`flex items-center justify-between gap-4 px-4 py-3.5 ${
-                        i > 0 ? "border-t border-[#07162D]/10" : ""
-                      }`}
-                    >
-                      <span className="text-[15px] font-medium tracking-[-0.01em] text-[#07162D]">
-                        {line}
-                      </span>
-                      {isWith ? (
-                        <CheckCircle2
-                          className="h-6 w-6 shrink-0 fill-[#34A56B] text-white"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <CircleAlert
-                          className="h-6 w-6 shrink-0 fill-[#E0A030] text-white"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </FloatCard>
-            </div>
+        <div className={CONTAINER}>
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+            {pinned ? message : <Reveal>{message}</Reveal>}
+            {board}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
